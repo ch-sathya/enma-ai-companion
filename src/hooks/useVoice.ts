@@ -80,6 +80,9 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
 
   const ttsKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const networkRetryRef = useRef(0);
+  const startListeningRef = useRef<(() => Promise<void>) | null>(null);
+
 
   // ── Environment ───────────────────────────────────────────────────────────
   const SpeechRecognitionAPI =
