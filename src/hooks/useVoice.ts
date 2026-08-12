@@ -394,6 +394,10 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
     clearSilenceTimer,
   ]);
 
+  startListeningRef.current = startListening;
+
+
+
   // ─────────────────────────────────────────────────────────────────────────
   // Stop listening (manual)
   // ─────────────────────────────────────────────────────────────────────────
