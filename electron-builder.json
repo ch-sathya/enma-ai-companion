@@ -1,0 +1,67 @@
+{
+  "appId": "ai.enma.desktop",
+  "productName": "Enma AI",
+  "copyright": "Copyright © 2024 Enma AI",
+  "directories": {
+    "buildResources": "public",
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "server/**/*",
+    "public/enma-logo.png",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "server",
+      "to": "server",
+      "filter": ["**/*"]
+    },
+    {
+      "from": "public",
+      "to": "public",
+      "filter": ["enma-katana-logo.png", "enma-logo.png"]
+    }
+  ],
+  "asar": true,
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "icon": "public/enma-katana-logo.png",
+    "publisherName": "Enma AI",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Enma AI",
+    "installerIcon": "public/enma-katana-logo.png",
+    "uninstallerIcon": "public/enma-katana-logo.png"
+  },
+  "mac": {
+    "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+    "icon": "public/enma-katana-logo.png",
+    "category": "public.app-category.productivity",
+    "hardenedRuntime": true,
+    "entitlements": "electron/entitlements.mac.plist",
+    "entitlementsInherit": "electron/entitlements.mac.plist"
+  },
+  "dmg": {
+    "contents": [
+      { "x": 130, "y": 220 },
+      { "x": 410, "y": 220, "type": "link", "path": "/Applications" }
+    ]
+  },
+  "linux": {
+    "target": ["AppImage", "deb"],
+    "icon": "public/enma-logo.png",
+    "category": "Utility"
+  },
+  "publish": null
+}
