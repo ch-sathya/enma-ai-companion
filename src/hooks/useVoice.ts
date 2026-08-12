@@ -285,8 +285,10 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
 
     rec.onstart = () => {
       recStateRef.current = "listening";
+      networkRetryRef.current = 0;
       setIsListening(true);
     };
+
 
     rec.onresult = (e: SpeechRecognitionEvent) => {
       let interim = "";
