@@ -80,6 +80,9 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
 
   const ttsKeepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const networkRetryRef = useRef(0);
+  const startListeningRef = useRef<(() => Promise<void>) | null>(null);
+
 
   // ── Environment ───────────────────────────────────────────────────────────
   const SpeechRecognitionAPI =
@@ -282,8 +285,10 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
 
     rec.onstart = () => {
       recStateRef.current = "listening";
+      networkRetryRef.current = 0;
       setIsListening(true);
     };
+
 
     rec.onresult = (e: SpeechRecognitionEvent) => {
       let interim = "";
@@ -321,9 +326,25 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
           setHasPermission(false);
           toast.error("Microphone access denied. Check your browser permissions.");
           break;
-        case "network":
-          toast.error("Voice recognition needs a network connection (Chrome/Edge). Check your connection.");
+        case "network": {
+          // Chrome/Edge route speech recognition through an online service.
+          // Transient failures are common — retry silently a couple of times.
+          if (networkRetryRef.current < 2 && navigator.onLine) {
+            networkRetryRef.current += 1;
+            setTimeout(() => {
+              if (recStateRef.current === "idle") void startListeningRef.current?.();
+            }, 600);
+          } else {
+            networkRetryRef.current = 0;
+            toast.error(
+              navigator.onLine
+                ? "Speech recognition service is unreachable. It needs an online connection (and can be blocked by VPNs, firewalls, or embedded previews). Open the app in its own Chrome/Edge tab, or type instead."
+                : "You're offline. Chrome/Edge speech recognition requires an internet connection."
+            );
+          }
           break;
+        }
+
         case "audio-capture":
           toast.error("No microphone detected. Connect a microphone and try again.");
           break;
@@ -372,6 +393,10 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
     armSilenceTimer,
     clearSilenceTimer,
   ]);
+
+  startListeningRef.current = startListening;
+
+
 
   // ─────────────────────────────────────────────────────────────────────────
   // Stop listening (manual)
