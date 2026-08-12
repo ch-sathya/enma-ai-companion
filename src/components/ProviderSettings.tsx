@@ -207,9 +207,8 @@ export const ProviderSettings = ({
                     <Input
                       type={showKey ? "text" : "password"}
                       value={settings.apiKey}
-                      onChange={(e) =>
-                        updateProvider(selectedId, { apiKey: e.target.value })
-                      }
+                      onChange={(e) => handleKeyChange(e.target.value)}
+
                       placeholder={provider.apiKeyHint}
                       className="bg-white/5 border-white/10 focus:border-white/20 rounded-xl pr-10"
                     />
