@@ -140,6 +140,34 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
   }, [isTTSSupported]);
 
   // ─────────────────────────────────────────────────────────────────────────
+  // Unlock speech synthesis on the first user gesture (browser autoplay policy)
+  // ─────────────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    if (!isTTSSupported) return;
+    let unlocked = false;
+    const unlock = () => {
+      if (unlocked) return;
+      unlocked = true;
+      try {
+        const u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+      } catch {
+        /* ignore */
+      }
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, [isTTSSupported]);
+
+
+  // ─────────────────────────────────────────────────────────────────────────
   // Microphone permission
   // ─────────────────────────────────────────────────────────────────────────
   const requestPermission = useCallback(async (): Promise<boolean> => {
