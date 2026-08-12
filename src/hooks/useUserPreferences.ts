@@ -9,7 +9,7 @@ export interface UserPreferences {
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   display_name: null,
-  voice_enabled: false,
+  voice_enabled: true,
   wake_word_enabled: false,
   preferred_voice: "",
 };

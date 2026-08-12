@@ -274,7 +274,7 @@ export const ChatInput = ({
               />
 
               {/* Voice button — permission-aware states */}
-              {isVoiceSupported && onVoiceToggle && (
+              {onVoiceToggle && (
                 <div className="flex items-center">
                   <AnimatePresence>
                     {isListening && (

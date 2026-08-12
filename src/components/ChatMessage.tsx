@@ -83,8 +83,10 @@ const ChatMessageComponent = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      layout="position"
+      initial={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ type: "spring", stiffness: 260, damping: 30, mass: 0.7 }}
       className={cn("flex gap-3 group", isUser ? "flex-row-reverse" : "flex-row")}
     >
       {/* Avatar */}

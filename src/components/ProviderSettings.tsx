@@ -44,8 +44,39 @@ export const ProviderSettings = ({
 
   if (!provider) return null;
 
+  // Infer the provider from the shape of the pasted key so the user never has
+  // to match the key to the right service name manually.
+  const detectProviderFromKey = (key: string): string | null => {
+    const k = key.trim();
+    if (!k) return null;
+    if (k.startsWith("sk-ant-")) return "anthropic";
+    if (k.startsWith("sk-or-")) return "openrouter";
+    if (k.startsWith("gsk_")) return "groq";
+    if (k.startsWith("AIza")) return "google";
+    if (k.startsWith("sk-proj-") || k.startsWith("sk-")) return "openai";
+    return null;
+  };
+
+  const handleKeyChange = (value: string) => {
+    const detected = detectProviderFromKey(value);
+    const targetId = detected && detected !== selectedId ? detected : selectedId;
+    if (targetId !== selectedId) {
+      setSelectedId(targetId);
+      setTestResult(null);
+      toast.info(`Detected ${getProvider(targetId)?.name} key`);
+    }
+    const target = getProvider(targetId);
+    const existing = state.providers[targetId];
+    updateProvider(targetId, {
+      apiKey: value,
+      model: existing?.model || target?.defaultModels[0] || "",
+      baseUrl: existing?.baseUrl || target?.defaultBaseUrl,
+    });
+  };
+
   const handleSave = () => {
-    if (!settings.model) {
+    const model = settings.model || provider.defaultModels[0] || "";
+    if (!model) {
       toast.error("Please choose a model");
       return;
     }
@@ -53,10 +84,16 @@ export const ProviderSettings = ({
       toast.error("API key is required");
       return;
     }
+    updateProvider(selectedId, {
+      apiKey: settings.apiKey,
+      model,
+      baseUrl: settings.baseUrl || provider.defaultBaseUrl,
+    });
     setActiveProvider(selectedId);
     toast.success(`${provider.name} connected`);
     onClose();
   };
+
 
   const handleTest = async () => {
     setTesting(true);
@@ -170,9 +207,8 @@ export const ProviderSettings = ({
                     <Input
                       type={showKey ? "text" : "password"}
                       value={settings.apiKey}
-                      onChange={(e) =>
-                        updateProvider(selectedId, { apiKey: e.target.value })
-                      }
+                      onChange={(e) => handleKeyChange(e.target.value)}
+
                       placeholder={provider.apiKeyHint}
                       className="bg-white/5 border-white/10 focus:border-white/20 rounded-xl pr-10"
                     />
