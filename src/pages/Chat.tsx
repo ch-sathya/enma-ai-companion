@@ -493,83 +493,68 @@ export const Chat = () => {
 
         <div className="flex-1 overflow-y-auto scroll-smooth" style={{ contain: "content" }}>
           {messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-6 text-center">
+            <div className="h-full flex flex-col items-center justify-center px-6 pb-10">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col items-center text-center max-w-2xl w-full"
               >
                 <div className="relative">
                   <EnmaLogo size="lg" centered asLink={false} />
                   <SparkleEffect isActive={isLoading} />
                 </div>
-                <p className="text-lg text-foreground mt-3">{greeting}</p>
-                <p className="text-muted-foreground mt-1 mb-6">How can I help you today?</p>
+
+                <h1 className="mt-5 text-2xl md:text-[28px] font-medium tracking-tight text-foreground">
+                  {greeting}
+                </h1>
+                <p className="text-muted-foreground mt-1.5 text-[15px]">How can I help you today?</p>
 
                 {!isReady && (
                   <motion.button
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 }}
+                    transition={{ delay: 0.15 }}
                     onClick={() => setProviderSettingsOpen(true)}
-                    className="mb-6 group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background font-medium hover:opacity-90 transition-all"
+                    className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-all"
                   >
-                    <Sparkles size={16} />
+                    <Sparkles size={15} />
                     Connect your model
                   </motion.button>
                 )}
 
-                <DailyBriefing
-                  greeting={greeting}
-                  onOpenTasks={() => setTasksOpen(true)}
-                  onSuggest={(p) => handleSendMessage(p)}
-                />
-
-                <div className="flex flex-wrap justify-center gap-2 w-full mt-6">
+                <div className="flex flex-wrap justify-center gap-2 w-full mt-8">
                   {["What's on my plate today?", "Help me plan this week", "Brainstorm ideas with me"].map((s, i) => (
                     <motion.button
                       key={s}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.3 + i * 0.1, duration: 0.3 }}
+                      transition={{ delay: 0.25 + i * 0.07, duration: 0.3 }}
                       onClick={() => handleSendMessage(s)}
-                      className="px-4 py-2 text-sm text-muted-foreground bg-white/5 rounded-full hover:bg-white/10 hover:text-foreground transition-all border border-white/10 hover:scale-105 hover:border-white/20"
+                      className="px-4 py-2 text-sm text-muted-foreground rounded-full border border-border/50 hover:border-border hover:text-foreground hover:bg-muted/40 transition-all"
                     >
                       {s}
                     </motion.button>
                   ))}
                 </div>
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.7, duration: 0.4 }}
-                  className="mt-8 flex items-center gap-2 text-muted-foreground/60"
+
+                <button
+                  onClick={() => setTasksOpen(true)}
+                  className="mt-6 text-xs text-muted-foreground/60 hover:text-muted-foreground transition-colors"
                 >
-                  <div className="flex gap-1">
-                    {[0, 0.2, 0.4].map((d) => (
-                      <motion.span
-                        key={d}
-                        className="w-1.5 h-1.5 bg-current rounded-full"
-                        animate={{ opacity: [0.3, 1, 0.3] }}
-                        transition={{ duration: 1.4, repeat: Infinity, delay: d }}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-xs">
-                    {isReady ? `Ready · ${activeProvider?.name}` : "Demo mode — connect a key for real AI"}
-                  </span>
-                </motion.div>
+                  {isReady ? `Ready · ${activeProvider?.name}` : "Demo mode — connect a key for real AI"}
+                </button>
               </motion.div>
             </div>
           ) : (
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentConversationId || "default"}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="max-w-3xl mx-auto px-4 py-8 space-y-6"
+                className="max-w-[46rem] mx-auto px-5 py-10 space-y-8"
               >
                 {messageElements}
                 {isLoading &&
