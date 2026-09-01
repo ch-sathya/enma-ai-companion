@@ -222,7 +222,7 @@ export const ChatInput = ({
 
         <GlassCard 
           variant="clean" 
-          className={`rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
+          className={`rounded-3xl transition-all duration-200 ${isFocused ? 'border-white/20 shadow-lg shadow-black/20' : ''}`}
         >
           {/* Attachments preview */}
           {attachments.length > 0 && (
@@ -232,7 +232,7 @@ export const ChatInput = ({
           )}
 
           {/* Single row input */}
-          <div className="flex items-end gap-2 p-3">
+          <div className="flex items-end gap-1.5 px-3 py-2.5">
             <textarea
               ref={textareaRef}
               value={input}
@@ -328,23 +328,23 @@ export const ChatInput = ({
               {isLoading ? (
                 <button
                   onClick={onStop}
-                  className="p-2 rounded-lg bg-white/10 text-foreground hover:bg-white/15 transition-all"
+                  className="h-9 w-9 flex items-center justify-center rounded-full bg-white/10 text-foreground hover:bg-white/15 transition-all"
                   title="Stop generating"
                 >
-                  <Square size={17} fill="currentColor" />
+                  <Square size={15} fill="currentColor" />
                 </button>
               ) : (
                 <button
                   onClick={handleSubmit}
                   disabled={!input.trim() && attachments.length === 0}
-                  className={`p-2 rounded-lg transition-all ${
+                  className={`h-9 w-9 flex items-center justify-center rounded-full transition-all ${
                     input.trim() || attachments.length > 0
                       ? "bg-foreground text-background hover:bg-foreground/90"
                       : "bg-white/5 text-muted-foreground/30 cursor-not-allowed"
                   }`}
                   title="Send message"
                 >
-                  <Send size={17} />
+                  <Send size={16} />
                 </button>
               )}
             </div>
