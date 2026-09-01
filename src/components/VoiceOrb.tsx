@@ -39,7 +39,11 @@ const Core = ({ activeRef, levelRef, speakingRef }: {
   });
 
   return (
+<<<<<<< HEAD
     <Float speed={1.1} rotationIntensity={0.35} floatIntensity={0.9}>
+=======
+    <Float speed={1.05} rotationIntensity={0.2} floatIntensity={0.45}>
+>>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
       <Icosahedron ref={inner} args={[1, 5]}>
         <MeshDistortMaterial
           ref={mat}
@@ -73,7 +77,11 @@ export const VoiceOrb = ({ active = false, speaking = false, level = 0, classNam
 
   return (
     <div className={className} style={{ pointerEvents: "none" }}>
+<<<<<<< HEAD
       <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 4.2], fov: 38 }} gl={{ antialias: true, alpha: true }}>
+=======
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 6.4], fov: 38 }} gl={{ antialias: true, alpha: true }}>
+>>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
         <Suspense fallback={null}>
           <ambientLight intensity={0.6} />
           <Environment preset="city" />
