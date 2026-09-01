@@ -24,7 +24,7 @@ import { AttachedFile } from "@/components/FileAttachment";
 import { TasksPanel } from "@/components/assistant/TasksPanel";
 import { NotesPanel } from "@/components/assistant/NotesPanel";
 import { MemoryPanel } from "@/components/assistant/MemoryPanel";
-import { DailyBriefing } from "@/components/assistant/DailyBriefing";
+
 import { VoiceOrb, useMicLevel } from "@/components/VoiceOrb";
 import { VoiceWaveform } from "@/components/VoiceWaveform";
 
@@ -566,8 +566,13 @@ export const Chat = () => {
           )}
         </div>
 
-        <div className="px-4 pb-6 safe-bottom">
-          <div className="max-w-3xl mx-auto">
+        <div className="relative px-5 pb-5 safe-bottom">
+          {/* Soft fade so the transcript dissolves into the composer */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 -top-10 h-10 bg-gradient-to-t from-background to-transparent"
+          />
+          <div className="max-w-[46rem] mx-auto">
             <ChatInput
               onSend={handleSendMessage}
               onStop={stopGeneration}

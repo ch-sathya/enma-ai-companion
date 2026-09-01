@@ -222,7 +222,7 @@ export const ChatInput = ({
 
         <GlassCard 
           variant="clean" 
-          className={`rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
+          className={`rounded-3xl transition-all duration-200 ${isFocused ? 'border-white/20 shadow-lg shadow-black/20' : ''}`}
         >
           {/* Attachments preview */}
           {attachments.length > 0 && (
