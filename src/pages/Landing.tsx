@@ -36,8 +36,10 @@ export const Landing = () => {
           style={{ width: "min(56vw, 300px)", height: "min(56vw, 300px)" }}
         >
           {/* Extra brightness ring so the WebGL canvas punches through the dark bg */}
-          <div className="absolute inset-0 rounded-full bg-[hsl(var(--enma-purple)/0.12)] blur-3xl scale-110" />
-          <EnmaOrb className="absolute inset-0" />
+          <div className="pointer-events-none absolute inset-[12%] rounded-full bg-[hsl(var(--enma-purple)/0.12)] blur-3xl" />
+          {/* Canvas is padded well beyond the object bounds so the wireframe
+              shell and distortion peaks never clip at the edges */}
+          <EnmaOrb className="absolute -inset-[18%]" />
         </motion.div>
 
         {/* Logo wordmark — tight spacing below orb */}
