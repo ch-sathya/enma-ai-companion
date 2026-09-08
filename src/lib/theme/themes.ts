@@ -3,6 +3,8 @@
 // drive the existing --enma-purple/--enma-gold rim and glow hooks.
 
 export type ThemeId =
+  | "clay"
+  | "graphite"
   | "monochrome"
   | "aurora"
   | "emerald-gold"
