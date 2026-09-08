@@ -180,4 +180,4 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
 
 export const THEME_LIST = Object.values(THEMES);
 
-export const DEFAULT_THEME: ThemeId = "monochrome";
+export const DEFAULT_THEME: ThemeId = "clay";
