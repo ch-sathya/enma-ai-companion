@@ -365,11 +365,7 @@ export const SettingsPopup = ({
                                                     {voice.localService && <span className="ml-1.5 text-emerald-400/60">· Offline</span>}
                                                   </p>
                                                 </div>
-<<<<<<< HEAD
                                                 <button onClick={e => { e.stopPropagation(); playing ? window.speechSynthesis.cancel() || setPreviewPlaying(null) : previewVoice(voice.name); }}
-=======
-                                                <button onClick={e => { e.stopPropagation(); if (playing) { window.speechSynthesis.cancel(); setPreviewPlaying(null); } else { previewVoice(voice.name); } }}
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
                                                   className={`p-1.5 rounded-lg flex-shrink-0 transition-all ${playing ? "bg-white/20 text-foreground" : "bg-white/5 text-muted-foreground/50 hover:bg-white/10 hover:text-foreground opacity-0 group-hover:opacity-100"}`}>
                                                   {playing ? <Square size={10} /> : <Play size={10} />}
                                                 </button>
