@@ -222,11 +222,7 @@ export const ChatInput = ({
 
         <GlassCard 
           variant="clean" 
-<<<<<<< HEAD
           className={`rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
-=======
-          className={`rounded-3xl transition-all duration-200 ${isFocused ? 'border-white/20 shadow-lg shadow-black/20' : ''}`}
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
         >
           {/* Attachments preview */}
           {attachments.length > 0 && (
@@ -236,11 +232,7 @@ export const ChatInput = ({
           )}
 
           {/* Single row input */}
-<<<<<<< HEAD
           <div className="flex items-end gap-2 p-3">
-=======
-          <div className="flex items-end gap-1.5 px-3 py-2.5">
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
             <textarea
               ref={textareaRef}
               value={input}
@@ -282,11 +274,7 @@ export const ChatInput = ({
               />
 
               {/* Voice button — permission-aware states */}
-<<<<<<< HEAD
               {isVoiceSupported && onVoiceToggle && (
-=======
-              {onVoiceToggle && (
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
                 <div className="flex items-center">
                   <AnimatePresence>
                     {isListening && (
@@ -340,38 +328,23 @@ export const ChatInput = ({
               {isLoading ? (
                 <button
                   onClick={onStop}
-<<<<<<< HEAD
                   className="p-2 rounded-lg bg-white/10 text-foreground hover:bg-white/15 transition-all"
                   title="Stop generating"
                 >
                   <Square size={17} fill="currentColor" />
-=======
-                  className="h-9 w-9 flex items-center justify-center rounded-full bg-white/10 text-foreground hover:bg-white/15 transition-all"
-                  title="Stop generating"
-                >
-                  <Square size={15} fill="currentColor" />
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
                 </button>
               ) : (
                 <button
                   onClick={handleSubmit}
                   disabled={!input.trim() && attachments.length === 0}
-<<<<<<< HEAD
                   className={`p-2 rounded-lg transition-all ${
-=======
-                  className={`h-9 w-9 flex items-center justify-center rounded-full transition-all ${
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
                     input.trim() || attachments.length > 0
                       ? "bg-foreground text-background hover:bg-foreground/90"
                       : "bg-white/5 text-muted-foreground/30 cursor-not-allowed"
                   }`}
                   title="Send message"
                 >
-<<<<<<< HEAD
                   <Send size={17} />
-=======
-                  <Send size={16} />
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
                 </button>
               )}
             </div>

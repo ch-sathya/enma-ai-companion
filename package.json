@@ -58,10 +58,7 @@
     "@radix-ui/react-tooltip": "^1.2.7",
     "@react-three/drei": "9.114.0",
     "@react-three/fiber": "8.17.10",
-<<<<<<< HEAD
-=======
     "@supabase/supabase-js": "^2.112.3",
->>>>>>> 52a1297c31e0e41fdec8558917a9db061cdd2295
     "@tanstack/react-query": "^5.83.0",
     "@types/react-syntax-highlighter": "^15.5.13",
     "class-variance-authority": "^0.7.1",

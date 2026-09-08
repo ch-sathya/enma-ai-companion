@@ -3,6 +3,8 @@
 // drive the existing --enma-purple/--enma-gold rim and glow hooks.
 
 export type ThemeId =
+  | "clay"
+  | "graphite"
   | "monochrome"
   | "aurora"
   | "emerald-gold"
@@ -30,6 +32,42 @@ export interface ThemeDef {
 }
 
 export const THEMES: Record<ThemeId, ThemeDef> = {
+  clay: {
+    id: "clay",
+    name: "Clay",
+    description: "Warm ink & terracotta — calm, editorial, Claude-like",
+    swatch: ["#1c1b19", "#26241f", "#d97757", "#efe9dd"],
+    vars: {
+      background: "40 8% 11%",
+      foreground: "40 20% 94%",
+      card: "40 7% 14%",
+      primary: "15 63% 59%",
+      primaryForeground: "40 20% 98%",
+      accent1: "15 63% 59%",
+      accent1Glow: "15 70% 64%",
+      accent2: "35 40% 62%",
+      accent2Glow: "35 50% 68%",
+      ring: "15 63% 59%",
+    },
+  },
+  graphite: {
+    id: "graphite",
+    name: "Graphite",
+    description: "Neutral near-black with soft green cue — clean and quiet",
+    swatch: ["#0d0d0d", "#171717", "#10a37f", "#ececec"],
+    vars: {
+      background: "0 0% 6%",
+      foreground: "0 0% 93%",
+      card: "0 0% 10%",
+      primary: "0 0% 96%",
+      primaryForeground: "0 0% 7%",
+      accent1: "166 82% 35%",
+      accent1Glow: "166 82% 42%",
+      accent2: "0 0% 70%",
+      accent2Glow: "0 0% 82%",
+      ring: "166 82% 40%",
+    },
+  },
   monochrome: {
     id: "monochrome",
     name: "Monochrome",
@@ -142,4 +180,4 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
 
 export const THEME_LIST = Object.values(THEMES);
 
-export const DEFAULT_THEME: ThemeId = "monochrome";
+export const DEFAULT_THEME: ThemeId = "clay";
