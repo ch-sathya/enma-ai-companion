@@ -8,50 +8,49 @@
 
 @layer base {
   :root {
-    /* Core colors - Pure black and white */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 95%;
+    /* Core — warm ink (Claude-like) */
+    --background: 40 8% 11%;
+    --foreground: 40 20% 94%;
 
-    /* Glass surfaces */
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 95%;
+    --card: 40 7% 14%;
+    --card-foreground: 40 20% 94%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 40 7% 13%;
+    --popover-foreground: 40 20% 94%;
 
-    /* Primary - Pure White */
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    /* Primary — clay */
+    --primary: 15 63% 59%;
+    --primary-foreground: 40 20% 98%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 85%;
+    --secondary: 40 6% 18%;
+    --secondary-foreground: 40 14% 86%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 55%;
+    --muted: 40 6% 20%;
+    --muted-foreground: 40 8% 62%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 40 6% 22%;
+    --accent-foreground: 40 20% 96%;
 
-    --destructive: 0 70% 50%;
+    --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 12%;
-    --ring: 0 0% 100%;
+    --border: 40 6% 22%;
+    --input: 40 6% 18%;
+    --ring: 15 63% 59%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    /* Katana accent colors - subtle purple and gold */
-    --enma-purple: 270 45% 55%;
-    --enma-purple-glow: 270 50% 60%;
-    --enma-gold: 43 74% 49%;
-    --enma-gold-glow: 43 80% 55%;
+    /* Accent hooks (kept for existing components) */
+    --enma-purple: 15 63% 59%;
+    --enma-purple-glow: 15 70% 64%;
+    --enma-gold: 35 40% 62%;
+    --enma-gold-glow: 35 50% 68%;
 
     /* Glass properties */
-    --glass-blur: 20px;
-    --glass-opacity: 0.08;
+    --glass-blur: 18px;
+    --glass-opacity: 0.5;
     --glass-border-opacity: 0.12;
-    --glass-noise-opacity: 0.02;
+    --glass-noise-opacity: 0.015;
 
     /* Chromium gradient */
     --chromium-start: 0 0% 90%;
@@ -59,19 +58,20 @@
     --chromium-end: 0 0% 20%;
 
     /* Glow properties */
-    --glow-opacity: 0.15;
+    --glow-opacity: 0.1;
     --glow-size: 200px;
 
     /* Sidebar */
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 90%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 0 0% 100%;
+    --sidebar-background: 40 8% 9%;
+    --sidebar-foreground: 40 14% 88%;
+    --sidebar-primary: 15 63% 59%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 40 6% 18%;
+    --sidebar-accent-foreground: 40 20% 96%;
+    --sidebar-border: 40 6% 20%;
+    --sidebar-ring: 15 63% 59%;
   }
+
 
   .dark {
     /* Same as root - Enma is dark-only */
