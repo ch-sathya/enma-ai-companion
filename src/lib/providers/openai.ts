@@ -46,6 +46,25 @@ async function streamOpenAICompat(
   );
 }
 
+async function listOpenAICompat(
+  baseUrl: string,
+  cfg: ProviderConfig,
+  extraHeaders: Record<string, string> = {}
+): Promise<string[]> {
+  const res = await fetch(`${baseUrl.replace(/\/$/, "")}/models`, {
+    headers: { Authorization: `Bearer ${cfg.apiKey}`, ...extraHeaders },
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`${res.status}: ${text.slice(0, 140) || res.statusText}`);
+  }
+  const data = await res.json();
+  const ids: string[] = (data?.data ?? [])
+    .map((m: any) => m?.id)
+    .filter((id: unknown): id is string => typeof id === "string");
+  return ids.sort((a, b) => a.localeCompare(b));
+}
+
 async function testOpenAICompat(
   baseUrl: string,
   cfg: ProviderConfig,
