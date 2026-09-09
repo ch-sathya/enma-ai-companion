@@ -38,6 +38,10 @@ export interface LLMProvider {
   apiKeyUrl?: string;
   defaultModels: string[];
   supportsImages: boolean;
+  /** Regexes that identify an API key belonging to this provider. */
+  keyPatterns?: RegExp[];
   streamChat(opts: StreamChatOptions): Promise<void>;
   testConnection(cfg: ProviderConfig): Promise<{ ok: boolean; error?: string }>;
+  /** Fetch the live list of models available to this key. */
+  listModels?(cfg: ProviderConfig): Promise<string[]>;
 }
