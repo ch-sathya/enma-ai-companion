@@ -189,6 +189,19 @@ export const ollamaProvider: LLMProvider = {
       };
     }
   },
+  async listModels(cfg) {
+    const base = (cfg.baseUrl || "http://localhost:11434/v1")
+      .replace(/\/v1\/?$/, "")
+      .replace(/\/$/, "");
+    const res = await fetch(`${base}/api/tags`, {
+      headers: cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {},
+    });
+    if (!res.ok) throw new Error(`${res.status} — is Ollama running?`);
+    const data = await res.json();
+    return (data?.models ?? [])
+      .map((m: any) => m?.name)
+      .filter((n: unknown): n is string => typeof n === "string");
+  },
 };
 
 export const customProvider: LLMProvider = {
@@ -203,4 +216,5 @@ export const customProvider: LLMProvider = {
   supportsImages: true,
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "", cfg),
 };
