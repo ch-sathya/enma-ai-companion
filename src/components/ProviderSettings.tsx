@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   X,
   Eye,
@@ -8,6 +8,8 @@ import {
   AlertCircle,
   Loader2,
   Key,
+  RefreshCw,
+  Search,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -20,7 +22,8 @@ import {
   type ProviderSettings as StoredProviderSettings,
 } from "@/hooks/useProviders";
 
-import { getProvider } from "@/lib/providers";
+import { getProvider, PROVIDERS } from "@/lib/providers";
+import { getCachedModels, setCachedModels } from "@/lib/providers/modelCache";
 import { toast } from "sonner";
 
 interface ProviderSettingsProps {
@@ -28,6 +31,26 @@ interface ProviderSettingsProps {
   onClose: () => void;
   initialProviderId?: string;
 }
+
+/** Identify which provider an API key belongs to, purely from its shape. */
+const detectProviderFromKey = (key: string): string | null => {
+  const trimmed = key.trim();
+  if (!trimmed) return null;
+
+  // Most specific patterns first (sk-or- and sk-ant- also start with sk-).
+  const ordered = [
+    ...PROVIDERS.filter((p) => p.id === "openrouter" || p.id === "anthropic"),
+    ...PROVIDERS.filter((p) => p.id !== "openrouter" && p.id !== "anthropic"),
+  ];
+
+  for (const provider of ordered) {
+    if (provider.keyPatterns?.some((pattern) => pattern.test(trimmed))) {
+      return provider.id;
+    }
+  }
+
+  return null;
+};
 
 export const ProviderSettings = ({
   isOpen,
@@ -54,6 +77,10 @@ export const ProviderSettings = ({
 
   const [showKey, setShowKey] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [loadingModels, setLoadingModels] = useState(false);
+  const [remoteModels, setRemoteModels] = useState<string[]>([]);
+  const [modelQuery, setModelQuery] = useState("");
+  const [detected, setDetected] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<{
     ok: boolean;
     error?: string;
@@ -61,99 +88,142 @@ export const ProviderSettings = ({
 
   const provider = getProvider(selectedId);
 
-  /*
-   * Load provider settings into local form whenever the
-   * selected provider changes or the modal opens.
-   */
+  const applyProvider = (
+    id: string,
+    overrides: Partial<StoredProviderSettings> = {}
+  ) => {
+    const p = getProvider(id);
+    if (!p) return;
+
+    const saved = state.providers[id];
+
+    setSelectedId(id);
+    setRemoteModels(getCachedModels(id));
+    setModelQuery("");
+    setTestResult(null);
+
+    setForm({
+      apiKey: overrides.apiKey ?? saved?.apiKey ?? "",
+      baseUrl: overrides.baseUrl ?? saved?.baseUrl ?? p.defaultBaseUrl ?? "",
+      model: overrides.model ?? saved?.model ?? p.defaultModels?.[0] ?? "",
+    });
+  };
+
+  // Load settings when the panel opens.
   useEffect(() => {
     if (!isOpen) return;
 
     const id = initialProviderId || activeProviderId;
-    setSelectedId(id);
-
-    const p = getProvider(id);
-
-    const saved = state.providers[id];
-
-    setForm({
-      apiKey: saved?.apiKey || "",
-      baseUrl:
-        saved?.baseUrl ||
-        p?.defaultBaseUrl ||
-        "",
-      model:
-        saved?.model ||
-        p?.defaultModels?.[0] ||
-        "",
-    });
-
+    applyProvider(id);
     setShowKey(false);
-    setTestResult(null);
-  }, [
-    isOpen,
-    initialProviderId,
-    activeProviderId,
-    state.providers,
-  ]);
+    setDetected(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, initialProviderId, activeProviderId]);
 
-  /*
-   * Change provider.
-   */
-  const handleProviderChange = (providerId: string) => {
-    const p = getProvider(providerId);
-
-    if (!p) return;
-
-    const saved = state.providers[providerId];
-
-    setSelectedId(providerId);
-
-    setForm({
-      apiKey: saved?.apiKey || "",
-      baseUrl:
-        saved?.baseUrl ||
-        p.defaultBaseUrl ||
-        "",
-      model:
-        saved?.model ||
-        p.defaultModels?.[0] ||
-        "",
-    });
-
-    setTestResult(null);
-    setShowKey(false);
+  const updateForm = (updates: Partial<StoredProviderSettings>) => {
+    setForm((current) => ({ ...current, ...updates }));
   };
 
-  /*
-   * Update only local form state.
+  /**
+   * When a key is pasted or typed, switch to the provider that key
+   * belongs to automatically — the user never has to pick a brand.
    */
-  const updateForm = (
-    updates: Partial<StoredProviderSettings>
-  ) => {
-    setForm((current) => ({
-      ...current,
-      ...updates,
-    }));
+  const handleKeyChange = (value: string) => {
+    const match = detectProviderFromKey(value);
+
+    if (match && match !== selectedId) {
+      const p = getProvider(match);
+      const saved = state.providers[match];
+
+      setSelectedId(match);
+      setRemoteModels(getCachedModels(match));
+      setTestResult(null);
+      setDetected(p?.name ?? null);
+
+      setForm({
+        apiKey: value,
+        baseUrl: saved?.baseUrl || p?.defaultBaseUrl || "",
+        model: saved?.model || p?.defaultModels?.[0] || "",
+      });
+
+      return;
+    }
+
+    setDetected(match ? getProvider(match)?.name ?? null : null);
+    updateForm({ apiKey: value });
   };
 
-  /*
-   * Save everything at once.
-   */
+  const currentConfig = () => ({
+    apiKey: form.apiKey.trim() || (selectedId === "ollama" ? "ollama" : ""),
+    baseUrl: form.baseUrl?.trim(),
+    model: form.model.trim(),
+  });
+
+  const loadModels = async (silent = false) => {
+    if (!provider?.listModels) return;
+
+    if (!form.apiKey.trim() && provider.id !== "ollama") {
+      if (!silent) toast.error(`Enter your ${provider.apiKeyLabel} first.`);
+      return;
+    }
+
+    setLoadingModels(true);
+
+    try {
+      const models = await provider.listModels(currentConfig());
+
+      setRemoteModels(models);
+      setCachedModels(provider.id, models);
+
+      if (models.length && !models.includes(form.model.trim())) {
+        updateForm({ model: models[0] });
+      }
+
+      if (!silent) toast.success(`${models.length} models available`);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Could not load models.";
+      if (!silent) toast.error(message);
+    } finally {
+      setLoadingModels(false);
+    }
+  };
+
+  // Auto-load models once a plausible key is present.
+  useEffect(() => {
+    if (!isOpen || !provider?.listModels) return;
+    if (!form.apiKey.trim() && provider.id !== "ollama") return;
+
+    const timer = setTimeout(() => void loadModels(true), 600);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, selectedId, form.apiKey, form.baseUrl]);
+
+  const modelOptions = useMemo(() => {
+    const list = remoteModels.length
+      ? remoteModels
+      : provider?.defaultModels ?? [];
+
+    const query = modelQuery.trim().toLowerCase();
+
+    return query
+      ? list.filter((m) => m.toLowerCase().includes(query))
+      : list;
+  }, [remoteModels, provider, modelQuery]);
+
   const handleSave = () => {
     if (!provider) return;
 
     const apiKey = form.apiKey.trim();
     const model = form.model.trim();
 
-    if (!model) {
-      toast.error("Please enter a model name.");
+    if (!apiKey && provider.id !== "ollama") {
+      toast.error(`Please enter your ${provider.apiKeyLabel}.`);
       return;
     }
 
-    if (!apiKey && provider.id !== "ollama") {
-      toast.error(
-        `Please enter your ${provider.apiKeyLabel}.`
-      );
+    if (!model) {
+      toast.error("Please choose a model.");
       return;
     }
 
@@ -165,32 +235,18 @@ export const ProviderSettings = ({
 
     setActiveProvider(selectedId);
 
-    toast.success(`${provider.name} connected`);
-
+    toast.success(`${provider.name} connected · ${model}`);
     onClose();
   };
 
-  /*
-   * Test using the values currently typed in the form.
-   *
-   * This is important:
-   * Test does NOT depend on localStorage.
-   */
   const handleTest = async () => {
     if (!provider) return;
 
     const apiKey = form.apiKey.trim();
     const model = form.model.trim();
 
-    if (!model) {
-      toast.error("Please enter a model name.");
-      return;
-    }
-
     if (!apiKey && provider.id !== "ollama") {
-      toast.error(
-        `Please enter your ${provider.apiKeyLabel}.`
-      );
+      toast.error(`Please enter your ${provider.apiKeyLabel}.`);
       return;
     }
 
@@ -199,10 +255,7 @@ export const ProviderSettings = ({
 
     try {
       const result = await provider.testConnection({
-        apiKey:
-          apiKey ||
-          (provider.id === "ollama" ? "ollama" : ""),
-        baseUrl: form.baseUrl,
+        ...currentConfig(),
         model,
       });
 
@@ -210,22 +263,14 @@ export const ProviderSettings = ({
 
       if (result.ok) {
         toast.success("Connection successful");
+        void loadModels(true);
       } else {
-        toast.error(
-          result.error || "Connection failed"
-        );
+        toast.error(result.error || "Connection failed");
       }
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : "Connection test failed.";
-
-      setTestResult({
-        ok: false,
-        error: message,
-      });
-
+        error instanceof Error ? error.message : "Connection test failed.";
+      setTestResult({ ok: false, error: message });
       toast.error(message);
     } finally {
       setTesting(false);
@@ -247,25 +292,10 @@ export const ProviderSettings = ({
           />
 
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.96,
-              y: 12,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              scale: 0.96,
-              y: 12,
-            }}
-            transition={{
-              duration: 0.2,
-              ease: "easeOut",
-            }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
             className="fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-lg"
           >
             <GlassCard
@@ -276,19 +306,15 @@ export const ProviderSettings = ({
               <div className="flex items-center justify-between border-b border-white/5 p-4">
                 <div className="flex items-center gap-3">
                   <div className="rounded-lg bg-white/5 p-2">
-                    <Key
-                      size={16}
-                      className="text-foreground"
-                    />
+                    <Key size={16} className="text-foreground" />
                   </div>
 
                   <div>
                     <h2 className="font-medium text-foreground">
-                      Connect a Model
+                      Connect a model
                     </h2>
-
                     <p className="text-xs text-muted-foreground">
-                      Configure your AI provider
+                      Paste a key — the service is detected for you
                     </p>
                   </div>
                 </div>
@@ -303,33 +329,80 @@ export const ProviderSettings = ({
 
               {/* Body */}
               <div className="flex-1 space-y-6 overflow-y-auto p-5">
+                {/* API Key */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm text-muted-foreground">
+                      {provider.apiKeyLabel}
+                    </Label>
+
+                    {provider.apiKeyUrl && (
+                      <a
+                        href={provider.apiKeyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+                      >
+                        Get key
+                        <ExternalLink size={10} />
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="relative">
+                    <Input
+                      type={showKey ? "text" : "password"}
+                      value={form.apiKey}
+                      onChange={(e) => handleKeyChange(e.target.value)}
+                      placeholder={provider.apiKeyHint}
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="rounded-xl border-white/10 bg-white/5 pr-10 focus:border-white/20"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setShowKey((value) => !value)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
+                    >
+                      {showKey ? <EyeOff size={14} /> : <Eye size={14} />}
+                    </button>
+                  </div>
+
+                  {detected ? (
+                    <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
+                      <Check size={11} />
+                      Recognised as {detected}
+                    </p>
+                  ) : (
+                    <p className="text-[11px] text-muted-foreground/70">
+                      Your key stays in this browser only.
+                    </p>
+                  )}
+                </div>
+
                 {/* Providers */}
                 <div className="space-y-2">
                   <Label className="text-sm text-muted-foreground">
-                    Provider
+                    Service
                   </Label>
 
                   <div className="grid grid-cols-2 gap-2">
                     {allProviders.map((p) => {
-                      const configured =
-                        Boolean(
-                          state.providers[p.id]?.apiKey
-                        ) || p.id === "ollama";
-
-                      const selected =
-                        selectedId === p.id;
-
+                      const selected = selectedId === p.id;
                       const active =
-                        state.activeProviderId ===
-                          p.id && configured;
+                        state.activeProviderId === p.id &&
+                        (Boolean(state.providers[p.id]?.apiKey) ||
+                          p.id === "ollama");
 
                       return (
                         <button
                           key={p.id}
                           type="button"
-                          onClick={() =>
-                            handleProviderChange(p.id)
-                          }
+                          onClick={() => {
+                            applyProvider(p.id);
+                            setDetected(null);
+                          }}
                           className={[
                             "rounded-xl border p-3 text-left transition-all",
                             selected
@@ -358,66 +431,6 @@ export const ProviderSettings = ({
                   </div>
                 </div>
 
-                {/* API Key */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label className="text-sm text-muted-foreground">
-                      {provider.apiKeyLabel}
-                    </Label>
-
-                    {provider.apiKeyUrl && (
-                      <a
-                        href={provider.apiKeyUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
-                      >
-                        Get key
-                        <ExternalLink size={10} />
-                      </a>
-                    )}
-                  </div>
-
-                  <div className="relative">
-                    <Input
-                      type={
-                        showKey ? "text" : "password"
-                      }
-                      value={form.apiKey}
-                      onChange={(e) =>
-                        updateForm({
-                          apiKey: e.target.value,
-                        })
-                      }
-                      placeholder={
-                        provider.apiKeyHint
-                      }
-                      autoComplete="off"
-                      spellCheck={false}
-                      className="rounded-xl border-white/10 bg-white/5 pr-10 focus:border-white/20"
-                    />
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setShowKey((value) => !value)
-                      }
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted-foreground hover:bg-white/10 hover:text-foreground"
-                    >
-                      {showKey ? (
-                        <EyeOff size={14} />
-                      ) : (
-                        <Eye size={14} />
-                      )}
-                    </button>
-                  </div>
-
-                  <p className="text-[11px] text-muted-foreground/70">
-                    Your key is stored locally in this
-                    browser.
-                  </p>
-                </div>
-
                 {/* Base URL */}
                 {provider.baseUrlEditable && (
                   <div className="space-y-2">
@@ -427,21 +440,14 @@ export const ProviderSettings = ({
 
                     <Input
                       value={form.baseUrl || ""}
-                      onChange={(e) =>
-                        updateForm({
-                          baseUrl: e.target.value,
-                        })
-                      }
-                      placeholder={
-                        provider.defaultBaseUrl
-                      }
+                      onChange={(e) => updateForm({ baseUrl: e.target.value })}
+                      placeholder={provider.defaultBaseUrl}
                       className="rounded-xl border-white/10 bg-white/5 font-mono text-xs"
                     />
 
                     {selectedId === "ollama" && (
                       <p className="text-[11px] text-muted-foreground/70">
-                        Ollama should be running locally:
-                        {" "}
+                        Ollama should be running locally:{" "}
                         <code className="rounded bg-white/5 px-1 font-mono">
                           ollama serve
                         </code>
@@ -452,47 +458,69 @@ export const ProviderSettings = ({
 
                 {/* Model */}
                 <div className="space-y-2">
-                  <Label className="text-sm text-muted-foreground">
-                    Model
-                  </Label>
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm text-muted-foreground">
+                      Model
+                    </Label>
+
+                    {provider.listModels && (
+                      <button
+                        type="button"
+                        onClick={() => void loadModels()}
+                        disabled={loadingModels}
+                        className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground disabled:opacity-50"
+                      >
+                        <RefreshCw
+                          size={11}
+                          className={loadingModels ? "animate-spin" : ""}
+                        />
+                        {loadingModels ? "Loading" : "Refresh list"}
+                      </button>
+                    )}
+                  </div>
 
                   <Input
                     value={form.model}
-                    onChange={(e) =>
-                      updateForm({
-                        model: e.target.value,
-                      })
-                    }
-                    placeholder={
-                      provider.defaultModels?.[0] ||
-                      "model-name"
-                    }
+                    onChange={(e) => updateForm({ model: e.target.value })}
+                    placeholder={provider.defaultModels?.[0] || "model-name"}
                     className="rounded-xl border-white/10 bg-white/5 font-mono text-xs"
                   />
 
-                  {provider.defaultModels?.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {provider.defaultModels.map(
-                        (model) => (
-                          <button
-                            key={model}
-                            type="button"
-                            onClick={() =>
-                              updateForm({
-                                model,
-                              })
-                            }
-                            className={[
-                              "rounded-md border px-2 py-1 text-[10px] transition-all",
-                              form.model === model
-                                ? "border-white/25 bg-white/15 text-foreground"
-                                : "border-white/10 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground",
-                            ].join(" ")}
-                          >
-                            {model}
-                          </button>
-                        )
-                      )}
+                  {(remoteModels.length > 8 || modelQuery) && (
+                    <div className="relative">
+                      <Search
+                        size={12}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                      />
+                      <Input
+                        value={modelQuery}
+                        onChange={(e) => setModelQuery(e.target.value)}
+                        placeholder="Search models"
+                        className="rounded-xl border-white/10 bg-white/5 pl-8 text-xs"
+                      />
+                    </div>
+                  )}
+
+                  {modelOptions.length > 0 && (
+                    <div className="max-h-40 space-y-1 overflow-y-auto pt-1">
+                      {modelOptions.slice(0, 60).map((model) => (
+                        <button
+                          key={model}
+                          type="button"
+                          onClick={() => updateForm({ model })}
+                          className={[
+                            "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left font-mono text-[11px] transition-all",
+                            form.model === model
+                              ? "border-white/25 bg-white/15 text-foreground"
+                              : "border-white/5 bg-white/5 text-muted-foreground hover:bg-white/10 hover:text-foreground",
+                          ].join(" ")}
+                        >
+                          <span className="truncate">{model}</span>
+                          {form.model === model && (
+                            <Check size={12} className="shrink-0" />
+                          )}
+                        </button>
+                      ))}
                     </div>
                   )}
                 </div>
@@ -508,22 +536,15 @@ export const ProviderSettings = ({
                     ].join(" ")}
                   >
                     {testResult.ok ? (
-                      <Check
-                        size={14}
-                        className="mt-0.5 shrink-0"
-                      />
+                      <Check size={14} className="mt-0.5 shrink-0" />
                     ) : (
-                      <AlertCircle
-                        size={14}
-                        className="mt-0.5 shrink-0"
-                      />
+                      <AlertCircle size={14} className="mt-0.5 shrink-0" />
                     )}
 
                     <span>
                       {testResult.ok
                         ? "Connection works."
-                        : testResult.error ||
-                          "Connection failed."}
+                        : testResult.error || "Connection failed."}
                     </span>
                   </div>
                 )}
@@ -535,18 +556,13 @@ export const ProviderSettings = ({
                   type="button"
                   onClick={handleTest}
                   disabled={
-                    testing ||
-                    (!form.apiKey &&
-                      provider.id !== "ollama")
+                    testing || (!form.apiKey && provider.id !== "ollama")
                   }
                   className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-foreground transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {testing ? (
                     <span className="flex items-center justify-center gap-2">
-                      <Loader2
-                        size={14}
-                        className="animate-spin"
-                      />
+                      <Loader2 size={14} className="animate-spin" />
                       Testing
                     </span>
                   ) : (
@@ -561,7 +577,7 @@ export const ProviderSettings = ({
                 >
                   <span className="flex items-center justify-center gap-2">
                     <Check size={14} />
-                    Save & Use
+                    Save &amp; use
                   </span>
                 </button>
               </div>
