@@ -46,6 +46,25 @@ async function streamOpenAICompat(
   );
 }
 
+async function listOpenAICompat(
+  baseUrl: string,
+  cfg: ProviderConfig,
+  extraHeaders: Record<string, string> = {}
+): Promise<string[]> {
+  const res = await fetch(`${baseUrl.replace(/\/$/, "")}/models`, {
+    headers: { Authorization: `Bearer ${cfg.apiKey}`, ...extraHeaders },
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`${res.status}: ${text.slice(0, 140) || res.statusText}`);
+  }
+  const data = await res.json();
+  const ids: string[] = (data?.data ?? [])
+    .map((m: any) => m?.id)
+    .filter((id: unknown): id is string => typeof id === "string");
+  return ids.sort((a, b) => a.localeCompare(b));
+}
+
 async function testOpenAICompat(
   baseUrl: string,
   cfg: ProviderConfig,
@@ -71,10 +90,12 @@ export const openaiProvider: LLMProvider = {
   apiKeyLabel: "OpenAI API key",
   apiKeyHint: "Starts with sk-…",
   apiKeyUrl: "https://platform.openai.com/api-keys",
-  defaultModels: ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"],
+  defaultModels: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4-turbo", "gpt-3.5-turbo"],
   supportsImages: true,
+  keyPatterns: [/^sk-proj-/i, /^sk-svcacct-/i, /^sk-[A-Za-z0-9_-]{20,}$/],
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "https://api.openai.com/v1", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "https://api.openai.com/v1", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "https://api.openai.com/v1", cfg),
 };
 
 export const groqProvider: LLMProvider = {
@@ -93,8 +114,10 @@ export const groqProvider: LLMProvider = {
     "gemma2-9b-it",
   ],
   supportsImages: false,
+  keyPatterns: [/^gsk_/i],
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "https://api.groq.com/openai/v1", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "https://api.groq.com/openai/v1", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "https://api.groq.com/openai/v1", cfg),
 };
 
 export const openrouterProvider: LLMProvider = {
@@ -114,6 +137,7 @@ export const openrouterProvider: LLMProvider = {
     "mistralai/mistral-nemo:free",
   ],
   supportsImages: true,
+  keyPatterns: [/^sk-or-/i],
   streamChat: (opts) =>
     streamOpenAICompat(opts.baseUrl || "https://openrouter.ai/api/v1", opts, {
       "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "",
@@ -121,6 +145,8 @@ export const openrouterProvider: LLMProvider = {
     }),
   testConnection: (cfg) =>
     testOpenAICompat(cfg.baseUrl || "https://openrouter.ai/api/v1", cfg),
+  listModels: (cfg) =>
+    listOpenAICompat(cfg.baseUrl || "https://openrouter.ai/api/v1", cfg),
 };
 
 export const ollamaProvider: LLMProvider = {
@@ -163,6 +189,19 @@ export const ollamaProvider: LLMProvider = {
       };
     }
   },
+  async listModels(cfg) {
+    const base = (cfg.baseUrl || "http://localhost:11434/v1")
+      .replace(/\/v1\/?$/, "")
+      .replace(/\/$/, "");
+    const res = await fetch(`${base}/api/tags`, {
+      headers: cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {},
+    });
+    if (!res.ok) throw new Error(`${res.status} — is Ollama running?`);
+    const data = await res.json();
+    return (data?.models ?? [])
+      .map((m: any) => m?.name)
+      .filter((n: unknown): n is string => typeof n === "string");
+  },
 };
 
 export const customProvider: LLMProvider = {
@@ -177,4 +216,5 @@ export const customProvider: LLMProvider = {
   supportsImages: true,
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "", cfg),
 };
