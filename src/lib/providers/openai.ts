@@ -90,10 +90,12 @@ export const openaiProvider: LLMProvider = {
   apiKeyLabel: "OpenAI API key",
   apiKeyHint: "Starts with sk-…",
   apiKeyUrl: "https://platform.openai.com/api-keys",
-  defaultModels: ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"],
+  defaultModels: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini", "gpt-4-turbo", "gpt-3.5-turbo"],
   supportsImages: true,
+  keyPatterns: [/^sk-proj-/i, /^sk-svcacct-/i, /^sk-[A-Za-z0-9_-]{20,}$/],
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "https://api.openai.com/v1", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "https://api.openai.com/v1", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "https://api.openai.com/v1", cfg),
 };
 
 export const groqProvider: LLMProvider = {
@@ -112,8 +114,10 @@ export const groqProvider: LLMProvider = {
     "gemma2-9b-it",
   ],
   supportsImages: false,
+  keyPatterns: [/^gsk_/i],
   streamChat: (opts) => streamOpenAICompat(opts.baseUrl || "https://api.groq.com/openai/v1", opts),
   testConnection: (cfg) => testOpenAICompat(cfg.baseUrl || "https://api.groq.com/openai/v1", cfg),
+  listModels: (cfg) => listOpenAICompat(cfg.baseUrl || "https://api.groq.com/openai/v1", cfg),
 };
 
 export const openrouterProvider: LLMProvider = {
