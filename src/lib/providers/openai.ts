@@ -137,6 +137,7 @@ export const openrouterProvider: LLMProvider = {
     "mistralai/mistral-nemo:free",
   ],
   supportsImages: true,
+  keyPatterns: [/^sk-or-/i],
   streamChat: (opts) =>
     streamOpenAICompat(opts.baseUrl || "https://openrouter.ai/api/v1", opts, {
       "HTTP-Referer": typeof window !== "undefined" ? window.location.origin : "",
@@ -144,6 +145,8 @@ export const openrouterProvider: LLMProvider = {
     }),
   testConnection: (cfg) =>
     testOpenAICompat(cfg.baseUrl || "https://openrouter.ai/api/v1", cfg),
+  listModels: (cfg) =>
+    listOpenAICompat(cfg.baseUrl || "https://openrouter.ai/api/v1", cfg),
 };
 
 export const ollamaProvider: LLMProvider = {
