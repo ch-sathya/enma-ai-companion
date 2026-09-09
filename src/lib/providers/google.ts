@@ -99,13 +99,33 @@ export const googleProvider: LLMProvider = {
   apiKeyHint: "Get a free key from AI Studio",
   apiKeyUrl: "https://aistudio.google.com/app/apikey",
   defaultModels: [
-    "gemini-2.0-flash-exp",
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash",
     "gemini-1.5-flash",
-    "gemini-1.5-flash-8b",
     "gemini-1.5-pro",
   ],
   supportsImages: true,
+  keyPatterns: [/^AIza[0-9A-Za-z_-]{10,}$/],
   streamChat: streamGoogle,
+  async listModels(cfg: ProviderConfig) {
+    const res = await fetch(
+      `${(cfg.baseUrl || BASE).replace(/\/$/, "")}/models?pageSize=200&key=${encodeURIComponent(
+        cfg.apiKey
+      )}`
+    );
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(`${res.status}: ${text.slice(0, 140) || res.statusText}`);
+    }
+    const data = await res.json();
+    return (data?.models ?? [])
+      .filter((m: any) =>
+        (m?.supportedGenerationMethods ?? []).includes("generateContent")
+      )
+      .map((m: any) => String(m?.name ?? "").replace(/^models\//, ""))
+      .filter(Boolean);
+  },
   async testConnection(cfg: ProviderConfig) {
     try {
       const res = await fetch(

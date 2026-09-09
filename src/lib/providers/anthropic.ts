@@ -74,12 +74,31 @@ export const anthropicProvider: LLMProvider = {
   apiKeyHint: "Starts with sk-ant-…",
   apiKeyUrl: "https://console.anthropic.com/settings/keys",
   defaultModels: [
+    "claude-sonnet-4-5",
     "claude-3-5-sonnet-latest",
     "claude-3-5-haiku-latest",
     "claude-3-opus-latest",
   ],
   supportsImages: true,
+  keyPatterns: [/^sk-ant-/i],
   streamChat: streamAnthropic,
+  async listModels(cfg: ProviderConfig) {
+    const res = await fetch(`${(cfg.baseUrl || BASE).replace(/\/$/, "")}/models?limit=100`, {
+      headers: {
+        "x-api-key": cfg.apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(`${res.status}: ${text.slice(0, 140) || res.statusText}`);
+    }
+    const data = await res.json();
+    return (data?.data ?? [])
+      .map((m: any) => m?.id)
+      .filter((id: unknown): id is string => typeof id === "string");
+  },
   async testConnection(cfg: ProviderConfig) {
     try {
       // Anthropic has no public /models; do a tiny ping with messages
