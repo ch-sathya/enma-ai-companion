@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChatMessage } from "@/components/ChatMessage";
@@ -8,8 +8,8 @@ import { PersonaPopup } from "@/components/PersonaPopup";
 import { ConversationSidebar } from "@/components/ConversationSidebar";
 import { SettingsPopup } from "@/components/SettingsPopup";
 import { ProviderSettings } from "@/components/ProviderSettings";
-import { EnmaLogo } from "@/components/EnmaLogo";
-import { SparkleEffect } from "@/components/SparkleEffect";
+import "./workspace.css";
+
 
 import { useLocalChat } from "@/hooks/useLocalChat";
 import { useLocalConversations } from "@/hooks/useLocalConversations";
@@ -22,7 +22,7 @@ import { getPersonaById, Persona } from "@/data/personas";
 
 import {
   Settings,
-  Sparkles,
+  PanelLeft, ArrowUpRight, BookOpen, CheckSquare, Brain, NotebookPen, Compass,
   KeyRound,
   RefreshCw,
   ChevronDown,
@@ -851,8 +851,9 @@ export const Chat = () => {
     return `Good evening${nameGreeting}!`;
   }, [preferences.display_name]);
 
+  const coreState = voice.isListening ? "Listening" : voice.isSpeaking ? "Speaking" : isLoading ? "Processing" : "Idle";
   return (
-    <div className="h-screen flex overflow-hidden">
+    <div className="enma-studio flex overflow-hidden">
       <ConversationSidebar
         isOpen={sidebarOpen}
         onToggle={() =>
@@ -896,28 +897,18 @@ export const Chat = () => {
       />
 
       <main
-        className={`flex-1 flex flex-col transition-all duration-300 ${
+        className={`min-w-0 flex-1 flex flex-col transition-all duration-300 ${
           sidebarOpen
-            ? "md:ml-[280px]"
+            ? "md:ml-72"
             : ""
         }`}
       >
-        {!sidebarOpen && (
-          <div className="h-14 flex-shrink-0 flex items-center justify-between px-4 border-b border-white/5 safe-top">
-            {/* Logo */}
-            <button
-              onClick={() =>
-                setSidebarOpen(true)
-              }
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-              title="Open sidebar"
-            >
-              <EnmaLogo
-                size="sm"
-                asLink={false}
-              />
-            </button>
-
+        <header className="studio-header safe-top">
+          <div className="flex items-center gap-3 min-w-0">
+            <button aria-label="Toggle conversation history" onClick={() => setSidebarOpen(!sidebarOpen)}><PanelLeft size={19}/></button>
+            <Link to="/" className="studio-home" aria-label="Command center"><Compass size={22}/><span>ENMA</span></Link>
+            <span className="studio-path">/ Conversations</span>
+          </div>
             {/* Right controls */}
             <div className="flex items-center gap-2">
               {/* =====================================================
@@ -1041,8 +1032,7 @@ export const Chat = () => {
                 <Settings size={18} />
               </button>
             </div>
-          </div>
-        )}
+        </header>
 
         <div
           className="flex-1 overflow-y-auto scroll-smooth"
@@ -1051,151 +1041,22 @@ export const Chat = () => {
           }}
         >
           {messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-6 text-center">
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                className="flex flex-col items-center text-center max-w-2xl w-full"
-              >
-                <div className="relative">
-                  <EnmaLogo
-                    size="lg"
-                    centered
-                    asLink={false}
-                  />
-
-                  <SparkleEffect
-                    isActive={isLoading}
-                  />
+            <div className="studio-start">
+              <section className="studio-hero">
+                <div className="studio-intro">
+                  <span className="studio-status" role="status"><i />{coreState}</span>
+                  <h1>Conversation<br/><em>studio.</em></h1>
+                  <p>{greeting} Where shall we begin?</p>
                 </div>
-
-                <p className="text-lg text-foreground mt-3">
-                  {greeting}
-                </p>
-
-                <p className="text-muted-foreground mt-1 mb-6">
-                  How can I help you today?
-                </p>
-
-                {!isReady && (
-                  <motion.button
-                    initial={{
-                      opacity: 0,
-                      y: 10,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    transition={{
-                      delay: 0.2,
-                    }}
-                    onClick={() =>
-                      setProviderSettingsOpen(
-                        true
-                      )
-                    }
-                    className="mb-6 group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background font-medium hover:opacity-90 transition-all"
-                  >
-                    <Sparkles size={16} />
-                    Connect your model
-                  </motion.button>
-                )}
-
-                <DailyBriefing
-                  greeting={greeting}
-                  onOpenTasks={() =>
-                    setTasksOpen(true)
-                  }
-                  onSuggest={(p) =>
-                    handleSendMessage(p)
-                  }
-                />
-
-                <div className="flex flex-wrap justify-center gap-2 w-full mt-6">
-                  {[
-                    "What's on my plate today?",
-                    "Help me plan this week",
-                    "Brainstorm ideas with me",
-                  ].map((s, i) => (
-                    <motion.button
-                      key={s}
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      transition={{
-                        delay:
-                          0.3 +
-                          i * 0.1,
-                        duration: 0.3,
-                      }}
-                      onClick={() =>
-                        handleSendMessage(s)
-                      }
-                      className="px-4 py-2 text-sm text-muted-foreground bg-white/5 rounded-full hover:bg-white/10 hover:text-foreground transition-all border border-white/10 hover:scale-105 hover:border-white/20"
-                    >
-                      {s}
-                    </motion.button>
-                  ))}
-                </div>
-
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                  }}
-                  animate={{
-                    opacity: 1,
-                  }}
-                  transition={{
-                    delay: 0.7,
-                    duration: 0.4,
-                  }}
-                  className="mt-8 flex items-center gap-2 text-muted-foreground/60"
-                >
-                  <div className="flex gap-1">
-                    {[0, 0.2, 0.4].map(
-                      (d) => (
-                        <motion.span
-                          key={d}
-                          className="w-1.5 h-1.5 bg-current rounded-full"
-                          animate={{
-                            opacity: [
-                              0.3,
-                              1,
-                              0.3,
-                            ],
-                          }}
-                          transition={{
-                            duration: 1.4,
-                            repeat:
-                              Infinity,
-                            delay: d,
-                          }}
-                        />
-                      )
-                    )}
-                  </div>
-
-                  <span className="text-xs">
-                    {ollamaConnected
-                      ? `Ollama · ${settings.model}`
-                      : isReady
-                      ? `Ready · ${activeProvider?.name}`
-                      : "Demo mode — connect a key for real AI"}
-                  </span>
-                </motion.div>
-              </motion.div>
+                <div className="studio-dial" aria-hidden="true"><div className="studio-ring"/><div className="studio-needle"/><span/></div>
+              </section>
+              <nav className="studio-tools" aria-label="Workspace tools">
+                <Link to="/library"><BookOpen/><span>Library</span><ArrowUpRight/></Link>
+                <button onClick={() => setTasksOpen(true)}><CheckSquare/><span>Tasks</span><ArrowUpRight/></button>
+                <button onClick={() => setMemoryOpen(true)}><Brain/><span>Memory</span><ArrowUpRight/></button>
+                <button onClick={() => setNotesOpen(true)}><NotebookPen/><span>Notes</span><ArrowUpRight/></button>
+              </nav>
+              <DailyBriefing greeting={greeting} onOpenTasks={() => setTasksOpen(true)} onSuggest={handleSendMessage}/>
             </div>
           ) : (
             <AnimatePresence mode="wait">
@@ -1238,7 +1099,8 @@ export const Chat = () => {
           )}
         </div>
 
-        <div className="px-4 pb-6 safe-bottom">
+        <div className="studio-dock safe-bottom">
+          <div className="studio-dock-label"><span>Message console</span><span aria-live="polite">{coreState} · {isReady ? activeProvider?.name : "Demo mode"}</span></div>
           <div className="max-w-3xl mx-auto">
             <ChatInput
               initialText={typeof state?.draft === "string" ? state.draft : ""}

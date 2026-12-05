@@ -174,14 +174,14 @@ export const SettingsPopup = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-md"
+            role="dialog" aria-modal="true" aria-label="Settings" className="studio-sheet fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-md"
           >
             <GlassCard variant="clean" className="flex flex-col max-h-[calc(100dvh-3rem)] overflow-hidden border border-white/10 rounded-2xl shadow-2xl">
 
               {/* Header */}
               <div className="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-white/5">
                 <h2 className="font-semibold text-foreground text-sm tracking-wide">Settings</h2>
-                <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all">
+                <button aria-label="Close Settings" onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all">
                   <X size={16} />
                 </button>
               </div>

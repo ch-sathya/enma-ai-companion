@@ -224,7 +224,7 @@ export const ChatInput = ({
 
         <GlassCard 
           variant="clean" 
-          className={`rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
+          className={`studio-composer rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
         >
           {/* Attachments preview */}
           {attachments.length > 0 && (
@@ -242,7 +242,7 @@ export const ChatInput = ({
               onKeyDown={handleKeyDown}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
-              placeholder="Message Enma..."
+              aria-label="Message ENMA" placeholder="Write to ENMA…"
               className="flex-1 bg-transparent resize-none outline-none text-foreground placeholder:text-muted-foreground/40 py-2 min-h-[40px] max-h-[200px]"
               rows={1}
             />
@@ -353,9 +353,7 @@ export const ChatInput = ({
           </div>
         </GlassCard>
       </div>
-      <p className="text-xs text-muted-foreground/30 text-center mt-3">
-        Enma can make mistakes. Consider checking important information.
-      </p>
+
     </motion.div>
   );
 };

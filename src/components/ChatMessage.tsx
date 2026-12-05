@@ -105,6 +105,7 @@ const ChatMessageComponent = ({
       {/* Message content */}
       <div className={cn("flex-1 max-w-[80%]", isUser ? "flex flex-col items-end" : "")}>
         {/* Attachments */}
+        <div className="studio-author">{isUser ? "You" : "ENMA"}</div>
         {renderAttachments()}
 
         <div
@@ -112,7 +113,7 @@ const ChatMessageComponent = ({
             "rounded-2xl px-4 py-3",
             isUser
               ? "glass-strong rounded-br-md text-foreground"
-              : "glass-subtle rounded-bl-md"
+              : "studio-answer rounded-bl-md"
           )}
         >
           {isStreaming && !content ? (

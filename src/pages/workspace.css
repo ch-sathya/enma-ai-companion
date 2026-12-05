@@ -1,0 +1,36 @@
+.enma-studio{height:100dvh;background:#101112;color:#f1f0eb;--foreground:45 12% 94%;--muted-foreground:40 3% 66%;--background:210 6% 7%;--primary:45 10% 89%;--enma-purple:0 0% 73%;--enma-gold:38 8% 73%}
+.studio-header{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px clamp(12px,3vw,44px);border-bottom:1px solid #ffffff20;background:#151617}
+.studio-home{display:flex;gap:9px;align-items:center;font-weight:700;letter-spacing:.18em;font-size:13px}
+.studio-path,.studio-intro p{color:#aaa9a5}
+.studio-path{font-size:12px}
+.studio-start{max-width:950px;padding:clamp(20px,6vh,76px) clamp(18px,4vw,56px);margin:auto}
+.studio-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;overflow:hidden;border:1px solid #ffffff27;border-radius:18px;background:radial-gradient(ellipse at 75% 22%,#353635 0%,#202121 42%,#171819 76%);min-height:260px}
+.studio-intro{padding:clamp(20px,3.5vw,54px);z-index:1}
+.studio-intro h1{font:500 clamp(37px,5.5vw,76px)/.98 Georgia,serif;letter-spacing:-.045em;margin:22px 0 16px}
+.studio-intro em{color:#babbb4;font-weight:400}
+.studio-intro p{font-size:14px;line-height:1.5}
+.studio-status,.studio-dock-label,.studio-author{font:11px/1.4 ui-monospace,monospace;letter-spacing:.09em}
+.studio-status{display:inline-flex;align-items:center;gap:8px;color:#d3d1cb}
+.studio-status i{width:7px;height:7px;border-radius:50%;background:#cb665d}
+.studio-dial{position:relative;justify-self:center;width:min(86%,260px);aspect-ratio:1;border-radius:50%;border:1px solid #a6a69c65;background:repeating-conic-gradient(from -1deg,#a5a59b99 0 1deg,transparent 1deg 6deg);transform:rotate(-18deg);box-shadow:0 15px 40px #0006}
+.studio-ring{position:absolute;inset:5%;border-radius:50%;border:1px solid #b1b0a866;background:radial-gradient(circle,#383939 0 22%,#242526 23% 54%,#555652 55%,#222323 56% 68%,#373837 69%)}
+.studio-needle{position:absolute;inset:9% 39%;background:linear-gradient(90deg,#bebfba 50%,#fafaf3 50%);clip-path:polygon(50% 0,100% 51%,50% 100%,0 51%);transform:rotate(44deg);animation:studio-bearing 12s ease-in-out infinite alternate}
+.studio-dial span{position:absolute;inset:47%;background:#a94741;border-radius:100%;border:1px solid #deddd4}
+@keyframes studio-bearing{to{transform:rotate(58deg)}}
+.studio-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.studio-tools>*{display:grid;grid-template-columns:1fr auto;gap:20px 6px;text-align:left;padding:17px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff06}
+.studio-tools>*:hover{background:#ffffff10;border-color:#ffffff50}
+.studio-tools svg:first-child{grid-column:1/-1;width:20px;color:#c8c8c1}.studio-tools svg:last-child{width:14px;color:#aaa}.studio-tools span{align-self:center;font-size:14px}
+.studio-sidebar>div{background:#191a1bf5;border-right:1px solid #ffffff28;border-radius:0}
+.studio-dock{padding:10px clamp(12px,3vw,34px) max(16px,env(safe-area-inset-bottom));border-top:1px solid #ffffff12;background:#121314}
+.studio-dock-label{max-width:48rem;margin:0 auto 8px;display:flex;justify-content:space-between;color:#b7b5af}
+.studio-composer{background:#202122!important;border:1px solid #ffffff36!important}
+.studio-author{color:#aba9a3;margin:0 0 5px}.studio-answer{padding-left:0}
+@media(max-width:640px){.studio-path,.studio-home span{display:none}.studio-header{min-height:53px}.studio-header select{max-width:84px}.studio-hero{min-height:195px}.studio-start{padding:16px 12px}.studio-tools{grid-template-columns:repeat(2,1fr)}.studio-tools>*{display:flex;align-items:center;gap:8px;padding:12px}.studio-tools svg:last-child{margin-left:auto}.studio-intro h1{font-size:37px}.studio-intro p{font-size:12px}.studio-composer textarea{min-width:0}}
+@media(prefers-reduced-motion:reduce){.studio-needle{animation:none}}
+.enma-studio .studio-sheet{top:76px;bottom:14px;left:auto;right:14px;width:min(520px,calc(100% - 28px));margin:0}
+.enma-studio .studio-sheet>div{height:100%;max-height:100%;border:1px solid #ffffff30;background:linear-gradient(145deg,#272829f5,#191a1bf5 45%);backdrop-filter:blur(20px);border-radius:14px}
+.enma-studio .studio-sheet h2{font:500 25px/1.2 Georgia,serif;letter-spacing:-.03em}
+.enma-studio .studio-sheet input,.enma-studio .studio-sheet textarea{border-radius:7px}
+.enma-studio .studio-sheet button:focus-visible,.enma-studio a:focus-visible,.enma-studio button:focus-visible{outline:2px solid #e1e1d7;outline-offset:2px}
+@media(max-width:640px){.enma-studio .studio-sheet{inset:auto 0 0;width:100%;height:min(86dvh,740px)}.enma-studio .studio-sheet>div{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}}

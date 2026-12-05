@@ -125,29 +125,6 @@ export const ConversationSidebar = ({
 
   return (
     <>
-      {/* ── Collapsed pull-tab ─────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {!isOpen && (
-          <motion.button
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -16 }}
-            transition={{ type: "spring", stiffness: 340, damping: 28 }}
-            onClick={onToggle}
-            title="Open sidebar (⌘B)"
-            aria-label="Open sidebar"
-            className="group fixed left-0 top-1/2 -translate-y-1/2 z-40 flex items-center"
-          >
-            <div className="w-px h-12 bg-white/10 rounded-r-full" />
-            <div className="flex flex-col items-center justify-center gap-[3px] w-4 h-14 rounded-r-xl bg-white/[0.06] border border-l-0 border-white/10 backdrop-blur-md shadow-lg transition-all duration-200 group-hover:w-5 group-hover:bg-white/10 group-hover:border-white/20">
-              {[0, 1, 2].map(i => (
-                <span key={i} className="block w-1 h-px rounded-full bg-white/40 group-hover:bg-white/70 transition-colors" />
-              ))}
-            </div>
-          </motion.button>
-        )}
-      </AnimatePresence>
-
       {/* ── Mobile backdrop ───────────────────────────────────────────────── */}
       <AnimatePresence>
         {isOpen && (
@@ -161,7 +138,7 @@ export const ConversationSidebar = ({
         initial={false}
         animate={{ x: isOpen ? 0 : -288 }}
         transition={{ type: "spring", stiffness: 320, damping: 32 }}
-        className="fixed left-0 top-0 h-full w-72 z-40 flex flex-col"
+        aria-hidden={!isOpen} style={{ visibility: isOpen ? "visible" : "hidden" }} className="studio-sidebar fixed left-0 top-0 h-full w-72 z-40 flex flex-col"
       >
         <GlassCard variant="strong" className="h-full rounded-none rounded-r-2xl flex flex-col overflow-hidden">
 
@@ -170,7 +147,7 @@ export const ConversationSidebar = ({
             <div className="flex items-center gap-2.5">
               {/* Katana accent mark */}
               <div className="w-0.5 h-5 rounded-full bg-gradient-to-b from-[hsl(var(--enma-purple))] to-[hsl(var(--enma-gold))]" />
-              <span className="font-bold tracking-[0.2em] text-foreground text-sm">ENMA</span>
+              <span className="font-bold tracking-[0.2em] text-foreground text-sm">Conversation history</span>
             </div>
             <div className="flex items-center gap-1">
               <button onClick={() => setShowShortcuts(v => !v)}
@@ -212,7 +189,7 @@ export const ConversationSidebar = ({
             <button onClick={onNewConversation}
               className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.10] text-foreground border border-white/[0.08] hover:border-white/[0.15] transition-all">
               <Plus size={15} />
-              <span className="font-medium text-sm">New Chat</span>
+              <span className="font-medium text-sm">New conversation</span>
               <kbd className="ml-auto text-[9px] font-mono bg-white/10 px-1.5 py-0.5 rounded text-muted-foreground">⌘K</kbd>
             </button>
 

@@ -296,7 +296,7 @@ export const ProviderSettings = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-lg"
+            role="dialog" aria-modal="true" aria-label="Model providers" className="studio-sheet fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-lg"
           >
             <GlassCard
               variant="clean"
