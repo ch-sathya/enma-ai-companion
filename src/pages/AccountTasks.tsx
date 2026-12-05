@@ -4,6 +4,7 @@ import { useAccountTasks } from "../../mobile/shared/useAccountTasks";
 
 export default function AccountTasks() {
   const account = useAccountTasks(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, () => crypto.randomUUID());
+  const configured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [title, setTitle] = useState("");
@@ -12,9 +13,12 @@ export default function AccountTasks() {
     <div className="mx-auto max-w-lg space-y-6">
       <Link to="/" className="underline">Command center</Link>
       <h1 className="text-4xl">Account tasks</h1>
-      <p>Sign in with your ENMA account to manage tasks across web and mobile.</p>
+      {configured && <p>Sign in with your ENMA account to manage tasks across web and mobile.</p>}
       {account.error && <p role="alert">{account.error}</p>}
-      {account.signedIn ? <>
+      {!configured ? <section className="space-y-3">
+        <p>Account sync needs a Supabase connection. Device-local tasks are available in the command center.</p>
+        <a className="underline" href="https://github.com/ch-sathya/enma-ai-companion/blob/feature/command-center/IMPLEMENTATION.md#account-tasks-on-web-and-native-mobile">Account setup instructions</a>
+      </section> : account.signedIn ? <>
         <form className="flex gap-3" onSubmit={async e => { e.preventDefault(); if (await account.add(title)) setTitle(""); }}>
           <input className={input} aria-label="Task title" value={title} onChange={e => setTitle(e.target.value)} />
           <button disabled={account.busy || !title.trim()}>Add task</button>
