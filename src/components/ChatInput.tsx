@@ -276,7 +276,7 @@ export const ChatInput = ({
               />
 
               {/* Voice button — permission-aware states */}
-              {isVoiceSupported && onVoiceToggle && (
+              {onVoiceToggle && (
                 <div className="flex items-center">
                   <AnimatePresence>
                     {isListening && (
@@ -291,9 +291,10 @@ export const ChatInput = ({
                     )}
                   </AnimatePresence>
                   <button
+                    disabled={!isSpeaking && isLoading}
                     onClick={isSpeaking ? onStopSpeaking : onVoiceToggle}
                     title={
-                      hasVoicePermission === false
+                      !isVoiceSupported ? "Voice input requires browser speech recognition over HTTPS" : hasVoicePermission === false
                         ? "Microphone access denied — click to retry"
                         : isListening
                         ? "Stop listening"

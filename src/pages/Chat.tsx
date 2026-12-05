@@ -34,8 +34,8 @@ import { TasksPanel } from "@/components/assistant/TasksPanel";
 import { NotesPanel } from "@/components/assistant/NotesPanel";
 import { MemoryPanel } from "@/components/assistant/MemoryPanel";
 import { DailyBriefing } from "@/components/assistant/DailyBriefing";
-import { VoiceOrb, useMicLevel } from "@/components/VoiceOrb";
-import { VoiceWaveform } from "@/components/VoiceWaveform";
+
+
 
 interface ChatSettings {
   model: string;
@@ -119,133 +119,14 @@ const VoiceHud = ({
   interimTranscript = "",
   onStop,
 }: VoiceHudProps) => {
-  const active = listening || speaking;
-  const level = useMicLevel(listening);
-
-  const displayLevel = speaking
-    ? 0.4 + Math.abs(Math.sin(Date.now() / 220)) * 0.35
-    : level;
-
-  const hasText = interimTranscript.trim().length > 0;
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 16, scale: 0.96 }}
-      transition={{
-        type: "spring",
-        stiffness: 300,
-        damping: 28,
-      }}
-      className="pointer-events-none fixed bottom-[5.75rem] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3 w-full max-w-md px-4"
-    >
-      <AnimatePresence>
-        {hasText && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 6,
-              scale: 0.97,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: 4,
-              scale: 0.97,
-            }}
-            transition={{ duration: 0.18 }}
-            className="w-full"
-          >
-            <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl px-4 py-2.5 shadow-2xl">
-              <p className="text-sm text-foreground/90 text-center leading-relaxed">
-                {interimTranscript}
-
-                {listening && (
-                  <motion.span
-                    className="inline-block w-0.5 h-4 bg-white/60 ml-0.5 align-middle rounded-full"
-                    animate={{
-                      opacity: [1, 0],
-                    }}
-                    transition={{
-                      duration: 0.6,
-                      repeat: Infinity,
-                      repeatType: "reverse",
-                    }}
-                  />
-                )}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="flex items-center gap-4">
-        <div className="relative">
-          <div
-            className={`absolute inset-0 rounded-full blur-2xl transition-opacity duration-500 ${
-              speaking
-                ? "bg-[hsl(var(--enma-gold)/0.25)] opacity-100"
-                : "bg-[hsl(var(--enma-purple)/0.25)] opacity-100"
-            }`}
-          />
-
-          <VoiceOrb
-            className="relative h-20 w-20"
-            active={active}
-            speaking={speaking}
-            level={displayLevel}
-          />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <motion.span
-              className={`w-1.5 h-1.5 rounded-full ${
-                speaking
-                  ? "bg-[hsl(var(--enma-gold))]"
-                  : "bg-[hsl(var(--enma-purple))]"
-              }`}
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.7, 1, 0.7],
-              }}
-              transition={{
-                duration: 1.2,
-                repeat: Infinity,
-              }}
-            />
-
-            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/70">
-              {speaking ? "Speaking" : "Listening"}
-            </span>
-          </div>
-
-          <VoiceWaveform
-            level={displayLevel}
-            active={active}
-            bars={20}
-            className="h-6 w-28"
-          />
-
-          {listening && !hasText && (
-            <p className="text-[10px] text-muted-foreground/40 tracking-wide">
-              Speak now…
-            </p>
-          )}
-
-          {listening && hasText && (
-            <p className="text-[10px] text-muted-foreground/40 tracking-wide">
-              Pause to send
-            </p>
-          )}
-        </div>
+    <div className="voice-strip">
+      <span className="voice-bars" aria-hidden="true">{[1,2,3,4,5].map(i => <i key={i} style={{ animationDelay: i * -0.13 + "s" }}/>)}</span>
+      <div><strong>{listening ? "Listening" : "Reading aloud"}</strong>
+        {interimTranscript && <p>{interimTranscript}</p>}
       </div>
-    </motion.div>
+      <button onClick={onStop}>{speaking ? "Stop playback" : "Finish dictation"}</button>
+    </div>
   );
 };
 
@@ -668,6 +549,7 @@ export const Chat = () => {
 
   const voice = useVoice({
     onTranscript: handleVoiceTranscript,
+    wakeWordEnabled: preferences.wake_word_enabled,
     voiceEnabled:
       preferences.voice_enabled,
     preferredVoice:
@@ -703,11 +585,11 @@ export const Chat = () => {
     if (
       last.role === "assistant" &&
       last.content &&
-      last.content !==
+      last.id !==
         lastSpokenRef.current
     ) {
       lastSpokenRef.current =
-        last.content;
+        last.id;
 
       voice.speak(last.content);
 
@@ -1100,6 +982,26 @@ export const Chat = () => {
         </div>
 
         <div className="studio-dock safe-bottom">
+        {/* Voice HUD */}
+        <AnimatePresence>
+          {(voice.isListening ||
+            voice.isSpeaking) && (
+            <VoiceHud
+              listening={
+                voice.isListening
+              }
+              speaking={
+                voice.isSpeaking
+              }
+              interimTranscript={voice.interimTranscript || (preferences.wake_word_enabled && voice.isListening ? "Say Enma, then your request." : "")}
+              onStop={
+                voice.isListening
+                  ? voice.stopListening
+                  : voice.stopSpeaking
+              }
+            />
+          )}
+        </AnimatePresence>
           <div className="studio-dock-label"><span>Message console</span><span aria-live="polite">{coreState} · {isReady ? activeProvider?.name : "Demo mode"}</span></div>
           <div className="max-w-3xl mx-auto">
             <ChatInput
@@ -1132,28 +1034,6 @@ export const Chat = () => {
           </div>
         </div>
 
-        {/* Voice HUD */}
-        <AnimatePresence>
-          {(voice.isListening ||
-            voice.isSpeaking) && (
-            <VoiceHud
-              listening={
-                voice.isListening
-              }
-              speaking={
-                voice.isSpeaking
-              }
-              interimTranscript={
-                voice.interimTranscript
-              }
-              onStop={
-                voice.isListening
-                  ? voice.stopListening
-                  : voice.stopSpeaking
-              }
-            />
-          )}
-        </AnimatePresence>
       </main>
 
       {/* Model Popup */}

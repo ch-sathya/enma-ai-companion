@@ -101,12 +101,12 @@ export const SettingsPopup = ({
       return true;
     };
     if (!load()) {
-      window.speechSynthesis.onvoiceschanged = () => load();
+      window.speechSynthesis.addEventListener("voiceschanged", load);
       let tries = 0;
       const t = setInterval(() => { if (load() || ++tries > 15) { clearInterval(t); setVoicesLoading(false); } }, 250);
-      return () => { clearInterval(t); window.speechSynthesis.onvoiceschanged = null; };
+      return () => { clearInterval(t); window.speechSynthesis.removeEventListener("voiceschanged", load); };
     }
-    return () => { window.speechSynthesis.onvoiceschanged = null; };
+    return () => { window.speechSynthesis.removeEventListener("voiceschanged", load); };
   }, []);
 
   useEffect(() => {
@@ -288,7 +288,7 @@ export const SettingsPopup = ({
                           <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
                             <Mic size={12} className="text-muted-foreground" />Wake Word
                           </p>
-                          <p className="text-[11px] text-muted-foreground/70 mt-0.5">Say "Enma" to start talking</p>
+                          <p className="text-[11px] text-muted-foreground/70 mt-0.5">Tap the mic, then say “Enma” followed by your request.</p>
                         </div>
                         <Switch checked={wakeWordEnabled} onCheckedChange={setWakeWordEnabled} />
                       </div>

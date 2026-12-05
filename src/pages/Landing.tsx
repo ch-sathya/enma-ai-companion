@@ -5,7 +5,7 @@ import EnmaOrb from "@/components/EnmaOrb";
 import { useTasks } from "@/hooks/useTasks";
 import { loadFromStorage, saveCurrentConversationId } from "@/hooks/useLocalConversations";
 
-const panel = "rounded-3xl border border-white/15 bg-white/[0.045] p-6 backdrop-blur-xl";
+const panel = "atelier-panel";
 
 export default function Landing() {
   const navigate = useNavigate();
@@ -20,23 +20,23 @@ export default function Landing() {
   const recent = [...history].sort((a, b) => b.updated_at.localeCompare(a.updated_at)).slice(0, 5);
 
   return (
-    <main className="min-h-screen bg-neutral-950 px-5 py-10 text-neutral-100 sm:px-10">
-      <div className="mx-auto max-w-5xl space-y-5">
+    <main className="atelier-home">
+      <div className="atelier-layout">
         <header className="flex items-center justify-between border-b border-white/15 pb-5">
           <span className="text-sm font-semibold tracking-[0.3em]">ENMA</span>
           <Link to="/account-tasks" className="text-sm underline">Account tasks</Link>
           <Link to="/library" className="text-sm underline">Document library</Link>
         </header>
-        <section className={panel + " flex flex-wrap-reverse items-center justify-between gap-5"}>
+        <section className="atelier-cover">
           <div>
-            <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Command center</h1>
+            <h1>Command<br/><em>center.</em></h1>
             <Link to="/chat" className="mt-6 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-black">
               Open chat <ArrowUpRight size={16} />
             </Link>
           </div>
-          <div aria-hidden="true" className="relative h-32 w-32 grayscale sm:h-48 sm:w-48"><EnmaOrb className="absolute inset-0" /></div>
+          <div aria-hidden="true" className="atelier-orbit"><EnmaOrb className="absolute inset-0" /></div>
         </section>
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="atelier-index">
           <section className={panel}>
             <h2 className="mb-4 text-xl">Recent conversations</h2>
             {recent.length === 0 && <p className="text-sm text-neutral-400">Your chats will appear here.</p>}

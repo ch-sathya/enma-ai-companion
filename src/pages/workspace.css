@@ -34,3 +34,25 @@
 .enma-studio .studio-sheet input,.enma-studio .studio-sheet textarea{border-radius:7px}
 .enma-studio .studio-sheet button:focus-visible,.enma-studio a:focus-visible,.enma-studio button:focus-visible{outline:2px solid #e1e1d7;outline-offset:2px}
 @media(max-width:640px){.enma-studio .studio-sheet{inset:auto 0 0;width:100%;height:min(86dvh,740px)}.enma-studio .studio-sheet>div{border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+
+/* Shared editorial layout for the command center and conversation studio. */
+.atelier-home{min-height:100dvh;background:#121212;color:#f1efe6;padding:20px clamp(18px,5vw,84px) 50px;font-family:"Helvetica Neue",Arial,sans-serif}
+.atelier-layout{max-width:1350px;margin:auto}
+.atelier-layout>header{gap:20px;padding:12px 0 20px}.atelier-layout>header>span{margin-right:auto}
+.atelier-cover{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;padding:clamp(30px,6vw,86px) 0;border-bottom:1px solid #eee7}
+.atelier-cover h1,.studio-intro h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(56px,9.2vw,142px);font-weight:700;line-height:.86;letter-spacing:-.085em;margin:0}
+.atelier-cover em,.studio-intro em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.08em;color:#dad7cb}
+.atelier-orbit{justify-self:center;position:relative;width:min(100%,310px);aspect-ratio:1;display:grid;align-items:center;filter:grayscale(1);border:1px solid #ffffff38;border-radius:50%;background:radial-gradient(circle,#3d3d38,transparent 68%)}
+.atelier-orbit:before,.atelier-orbit:after{content:"";position:absolute;inset:10%;border:1px dashed #ffffff26;border-radius:50%}
+.atelier-orbit:after{inset:49% -4%;border:0;border-top:1px solid #ffffff35;border-radius:0;transform:rotate(-35deg)}
+.atelier-index{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.atelier-panel{min-width:0;padding:26px 0}.atelier-panel h2{font:500 clamp(22px,3vw,38px)/1 Georgia,serif}
+.studio-start{max-width:1160px}.studio-hero{border:0;border-radius:0;border-bottom:1px solid #e0ded158;background:transparent}
+.studio-intro{padding:20px 0 35px}.studio-intro h1{font-size:clamp(48px,6.8vw,108px);margin:20px 0}
+.studio-dial{width:min(73%,230px)}.studio-tools{gap:0;margin:0;border-bottom:1px solid #ffffff30}
+.studio-tools>*{border:0;border-right:1px solid #ffffff26;border-radius:0;background:transparent}.studio-tools>*:last-child{border:0}
+.voice-strip{display:flex;align-items:center;gap:14px;margin:0 auto 10px;max-width:48rem;padding:12px 15px;border:1px solid #ffffff39;border-radius:10px;background:#282927}
+.voice-strip>div{min-width:0;flex:1}.voice-strip strong{font-size:13px}.voice-strip p{max-height:6em;overflow:auto;overflow-wrap:anywhere;color:#e0ded5;font-size:14px}.voice-strip button{font-size:12px;border-bottom:1px solid #b8b7b0}
+.voice-bars{display:flex;align-items:center;gap:3px;height:26px}.voice-bars i{width:3px;height:20px;background:#d7b1a9;animation:voice-level .7s ease-in-out infinite alternate}@keyframes voice-level{to{transform:scaleY(.25)}}
+@media(max-width:640px){.atelier-layout>header{gap:12px}.atelier-cover h1{font-size:clamp(52px,12vw,76px)}.atelier-index{grid-template-columns:1fr;gap:0}.atelier-panel+.atelier-panel{border-top:1px solid #ffffff38}.studio-intro h1{font-size:clamp(35px,8vw,48px)}.studio-tools>*{border-bottom:1px solid #ffffff26}.studio-tools>*:nth-child(2){border-right:0}.studio-tools>*:last-child{border-bottom:1px solid #ffffff26}}
+@media(prefers-reduced-motion:reduce){.voice-bars i{animation:none}}
