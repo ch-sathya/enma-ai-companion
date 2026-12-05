@@ -27,14 +27,16 @@ const parseAttrs = (raw: string): Record<string, string> => {
   return attrs;
 };
 
-export const processDirectives = (text: string): DirectiveResult => {
+type RequestApproval = (description: string) => boolean;
+
+export const processDirectives = (text: string, approve: RequestApproval): DirectiveResult => {
   const applied: DirectiveResult["applied"] = [];
   const cleaned = text.replace(DIRECTIVE_RE, (_full, kind, body) => {
     try {
       const attrs = parseAttrs(body);
       if (kind === "remember") {
         const t = attrs.text || attrs._ || body.trim().replace(/^"|"$/g, "");
-        if (t) {
+        if (t && approve("Save this memory on this device?\n\n" + t)) {
           addMemory(t, "chat");
           applied.push({ kind: "remember", label: t });
         }
@@ -46,6 +48,8 @@ export const processDirectives = (text: string): DirectiveResult => {
             const d = new Date(attrs.due);
             if (!isNaN(d.getTime())) dueIso = d.toISOString();
           }
+          const details = [title, attrs.notes, dueIso && "Remind at " + dueIso].filter(Boolean).join("\n");
+          if (!approve("Add this task on this device?\n\n" + details)) return "";
           const task = addTask(title, dueIso, attrs.notes);
           if (dueIso) addReminder(dueIso, task.id);
           applied.push({ kind: "task", label: title });
@@ -53,6 +57,7 @@ export const processDirectives = (text: string): DirectiveResult => {
       } else if (kind === "note") {
         const title = attrs.title || "Quick note";
         const noteBody = attrs.body || attrs._ || "";
+        if (!approve("Save this note on this device?\n\n" + title + "\n" + noteBody)) return "";
         addNote(title, noteBody);
         applied.push({ kind: "note", label: title });
       }

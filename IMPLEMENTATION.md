@@ -23,8 +23,8 @@ The React/Vite web app and Electron shell share a hash router. Provider adapters
 ## Document library and web deployment
 
 - [x] Import UTF-8 text and Markdown into device-local IndexedDB. Search ranked passages with source names and passage numbers. Open a selected excerpt as an editable chat draft and remove indexed documents.
-- [x] Provide a multi-stage Dockerfile for the web client. Build with `docker build -t enma-web .` and run with `docker run --rm -p 8080:8080 enma-web`.
-- [ ] Verify the container image in a Docker-enabled environment. This image serves the web client; hosted model credentials, inference and synchronized storage need their own configuration.
+- [x] Package the production web build in an unprivileged Nginx image. Run `npm ci --legacy-peer-deps && npm run build`, then build with `docker build -t enma-web .` and run with `docker run --rm -p 8080:8080 enma-web`.
+The image serves the web client. Set public Supabase configuration before running the Vite build. Inference and synchronized storage need separate services.
 - [ ] Validate semantic retrieval and additional document formats against representative files.
 
 ## Account tasks on web and native mobile
@@ -33,9 +33,13 @@ Apply the migration in `supabase/migrations` to your Supabase project and provis
 
 | Client | Project URL | Public key | Launch |
 | --- | --- | --- | --- |
-| Web | VITE_SUPABASE_URL | VITE_SUPABASE_PUBLISHABLE_KEY | Run the root Vite app, then select Account tasks. The same names are Docker build arguments. |
+| Web | VITE_SUPABASE_URL | VITE_SUPABASE_PUBLISHABLE_KEY | Run the root Vite app, then select Account tasks. |
 | Expo | EXPO_PUBLIC_SUPABASE_URL | EXPO_PUBLIC_SUPABASE_KEY | In mobile/, run npm ci and npm start. Open on a compatible SDK 54 development client or simulator. |
 
 Both clients call the same Auth and PostgREST endpoints. Sign in, add a task, refresh the second client, and toggle completion. A revision conflict requires a refresh. Session tokens stay in memory. Restarting or expiry requires signing in again. Existing device-local dashboard tasks remain available independently.
 
 Pending acceptance includes live cross-device verification, conversation and preference sync, automatic refresh, offline edits, native voice, notifications, biometric access, release signing and device testing.
+
+## Model-proposed local actions
+
+Task, memory and note directives from model output display their proposed content for approval before changing device storage. A stopped response cannot approve an action. Explicit slash commands continue to run directly.
