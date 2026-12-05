@@ -1,5 +1,5 @@
+import { WorkspaceNav } from "@/components/WorkspaceNav";
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useAccountTasks } from "../../mobile/shared/useAccountTasks";
 
 export default function AccountTasks() {
@@ -9,11 +9,11 @@ export default function AccountTasks() {
   const [password, setPassword] = useState("");
   const [title, setTitle] = useState("");
   const input = "rounded-xl border border-white/20 bg-neutral-900 p-3";
-  return <main className="min-h-screen bg-neutral-950 px-5 py-12 text-neutral-100">
-    <div className="mx-auto max-w-lg space-y-6">
-      <Link to="/" className="underline">Command center</Link>
-      <h1 className="text-4xl">Account tasks</h1>
-      {configured && <p>Sign in with your ENMA account to manage tasks across web and mobile.</p>}
+  return <main className="atelier-home"><div className="atelier-layout">
+    <WorkspaceNav />
+    <div className="edition-columns">
+      <header className="edition-heading"><h1>Account <em>tasks.</em></h1><p>Manage tasks shared across your signed-in devices.</p></header>
+      <div className="edition-work space-y-5">
       {account.error && <p role="alert">{account.error}</p>}
       {!configured ? <section className="space-y-3">
         <p>Account sync needs a Supabase connection. Device-local tasks are available in the command center.</p>
@@ -32,6 +32,7 @@ export default function AccountTasks() {
         <input required className={input} aria-label="Password" type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
         <button disabled={account.busy}>Sign in</button>
       </form>}
-    </div>
+      </div>
+    </div></div>
   </main>;
 }

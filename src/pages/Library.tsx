@@ -1,3 +1,4 @@
+import { WorkspaceNav } from "@/components/WorkspaceNav";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { indexText, listDocuments, removeDocument, retrieve, saveDocument, type LibraryDocument } from "@/lib/assistant/library";
@@ -23,11 +24,11 @@ export default function Library() {
     }
   }
 
-  return <main className="min-h-screen bg-neutral-950 px-5 py-12 text-neutral-100">
-    <div className="mx-auto max-w-3xl space-y-6">
-      <Link to="/" className="underline">Command center</Link>
-      <h1 className="text-4xl font-medium">Document library</h1>
-      <p className="text-neutral-400">Search passages in text and Markdown files saved on this device.</p>
+  return <main className="atelier-home"><div className="atelier-layout">
+    <WorkspaceNav />
+    <div className="edition-columns">
+      <header className="edition-heading"><h1>Document <em>library.</em></h1><p>Search passages in text and Markdown files saved on this device.</p></header>
+      <div className="edition-work space-y-5">
       <label className="block">Import a document (up to 1 MiB)
         <input className="mt-2 block w-full" type="file" accept=".txt,.md,.markdown" disabled={busy} onChange={event => {
           const file = event.target.files?.[0];
@@ -49,6 +50,7 @@ export default function Library() {
         <p className="whitespace-pre-wrap break-words text-neutral-300">{hit.passage}</p>
         <Link className="underline" to="/chat" state={{ draft: 'Explain this passage from ' + hit.name + ' (passage ' + (hit.index + 1) + '):\n\n' + hit.passage }}>Discuss in chat</Link>
       </article>)}
-    </div>
+      </div>
+    </div></div>
   </main>;
 }

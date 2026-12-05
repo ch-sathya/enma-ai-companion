@@ -22,7 +22,7 @@ import { getPersonaById, Persona } from "@/data/personas";
 
 import {
   Settings,
-  PanelLeft, ArrowUpRight, BookOpen, CheckSquare, Brain, NotebookPen, Compass,
+  PanelLeft, ArrowUpRight, BookOpen, CheckSquare, Brain, NotebookPen,
   KeyRound,
   RefreshCw,
   ChevronDown,
@@ -788,7 +788,7 @@ export const Chat = () => {
         <header className="studio-header safe-top">
           <div className="flex items-center gap-3 min-w-0">
             <button aria-label="Toggle conversation history" onClick={() => setSidebarOpen(!sidebarOpen)}><PanelLeft size={19}/></button>
-            <Link to="/" className="studio-home" aria-label="Command center"><Compass size={22}/><span>ENMA</span></Link>
+            <Link to="/" className="edition-brand studio-brand" aria-label="Command center"><i aria-hidden="true"/><span>ENMA</span></Link>
             <span className="studio-path">/ Conversations</span>
           </div>
             {/* Right controls */}

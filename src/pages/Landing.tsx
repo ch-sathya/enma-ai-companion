@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Plus } from "lucide-react";
-import EnmaOrb from "@/components/EnmaOrb";
+import { WorkspaceNav, SilverFold } from "@/components/WorkspaceNav";
 import { useTasks } from "@/hooks/useTasks";
 import { loadFromStorage, saveCurrentConversationId } from "@/hooks/useLocalConversations";
 
@@ -22,11 +22,7 @@ export default function Landing() {
   return (
     <main className="atelier-home">
       <div className="atelier-layout">
-        <header className="flex items-center justify-between border-b border-white/15 pb-5">
-          <span className="text-sm font-semibold tracking-[0.3em]">ENMA</span>
-          <Link to="/account-tasks" className="text-sm underline">Account tasks</Link>
-          <Link to="/library" className="text-sm underline">Document library</Link>
-        </header>
+        <WorkspaceNav />
         <section className="atelier-cover">
           <div>
             <h1>Command<br/><em>center.</em></h1>
@@ -34,7 +30,7 @@ export default function Landing() {
               Open chat <ArrowUpRight size={16} />
             </Link>
           </div>
-          <div aria-hidden="true" className="atelier-orbit"><EnmaOrb className="absolute inset-0" /></div>
+          <SilverFold />
         </section>
         <div className="atelier-index">
           <section className={panel}>
