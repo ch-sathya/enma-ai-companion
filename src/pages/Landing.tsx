@@ -24,7 +24,8 @@ export default function Landing() {
       <div className="mx-auto max-w-5xl space-y-5">
         <header className="flex items-center justify-between border-b border-white/15 pb-5">
           <span className="text-sm font-semibold tracking-[0.3em]">ENMA</span>
-          <span className="text-sm text-neutral-400">Personal workspace</span>
+          <Link to="/account-tasks" className="text-sm underline">Account tasks</Link>
+          <Link to="/library" className="text-sm underline">Document library</Link>
         </header>
         <section className={panel + " flex flex-wrap-reverse items-center justify-between gap-5"}>
           <div>

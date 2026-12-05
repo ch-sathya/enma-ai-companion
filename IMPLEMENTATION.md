@@ -19,3 +19,23 @@ The React/Vite web app and Electron shell share a hash router. Provider adapters
 - [ ] Connect AI core states to voice and model events. Test microphone interruption and playback on supported devices.
 - [ ] Develop Expo screens against the shared contracts and verify native permissions and notifications on devices.
 - [ ] Complete branding, accessibility checks, deployment and production validation.
+
+## Document library and web deployment
+
+- [x] Import UTF-8 text and Markdown into device-local IndexedDB. Search ranked passages with source names and passage numbers. Open a selected excerpt as an editable chat draft and remove indexed documents.
+- [x] Provide a multi-stage Dockerfile for the web client. Build with `docker build -t enma-web .` and run with `docker run --rm -p 8080:8080 enma-web`.
+- [ ] Verify the container image in a Docker-enabled environment. This image serves the web client; hosted model credentials, inference and synchronized storage need their own configuration.
+- [ ] Validate semantic retrieval and additional document formats against representative files.
+
+## Account tasks on web and native mobile
+
+Apply the migration in `supabase/migrations` to your Supabase project and provision an email/password test user in Supabase Auth. Use only the project's public client key in build configuration.
+
+| Client | Project URL | Public key | Launch |
+| --- | --- | --- | --- |
+| Web | VITE_SUPABASE_URL | VITE_SUPABASE_PUBLISHABLE_KEY | Run the root Vite app, then select Account tasks. The same names are Docker build arguments. |
+| Expo | EXPO_PUBLIC_SUPABASE_URL | EXPO_PUBLIC_SUPABASE_KEY | In mobile/, run npm ci and npm start. Open on a compatible SDK 54 development client or simulator. |
+
+Both clients call the same Auth and PostgREST endpoints. Sign in, add a task, refresh the second client, and toggle completion. A revision conflict requires a refresh. Session tokens stay in memory. Restarting or expiry requires signing in again. Existing device-local dashboard tasks remain available independently.
+
+Pending acceptance includes live cross-device verification, conversation and preference sync, automatic refresh, offline edits, native voice, notifications, biometric access, release signing and device testing.

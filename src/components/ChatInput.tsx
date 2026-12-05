@@ -29,6 +29,7 @@ const isValidFileType = (file: File): boolean => {
 };
 
 interface ChatInputProps {
+  initialText?: string;
   onSend: (message: string, attachments?: AttachedFile[]) => void;
   onStop?: () => void;
   isLoading?: boolean;
@@ -43,6 +44,7 @@ interface ChatInputProps {
 }
 
 export const ChatInput = ({
+  initialText = "",
   onSend,
   onStop,
   isLoading,
@@ -54,7 +56,7 @@ export const ChatInput = ({
   onVoiceToggle,
   onStopSpeaking,
 }: ChatInputProps) => {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialText);
   const [attachments, setAttachments] = useState<AttachedFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [isFocused, setIsFocused] = useState(false);

@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+release
+.env
+.env.*
+*.log
+
+**/node_modules
+mobile/dist
+mobile/.expo

@@ -1,0 +1,33 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useAccountTasks } from "../../mobile/shared/useAccountTasks";
+
+export default function AccountTasks() {
+  const account = useAccountTasks(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, () => crypto.randomUUID());
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [title, setTitle] = useState("");
+  const input = "rounded-xl border border-white/20 bg-neutral-900 p-3";
+  return <main className="min-h-screen bg-neutral-950 px-5 py-12 text-neutral-100">
+    <div className="mx-auto max-w-lg space-y-6">
+      <Link to="/" className="underline">Command center</Link>
+      <h1 className="text-4xl">Account tasks</h1>
+      <p>Sign in with your ENMA account to manage tasks across web and mobile.</p>
+      {account.error && <p role="alert">{account.error}</p>}
+      {account.signedIn ? <>
+        <form className="flex gap-3" onSubmit={async e => { e.preventDefault(); if (await account.add(title)) setTitle(""); }}>
+          <input className={input} aria-label="Task title" value={title} onChange={e => setTitle(e.target.value)} />
+          <button disabled={account.busy || !title.trim()}>Add task</button>
+        </form>
+        <ul>{account.tasks.map(task => <li key={task.id}><label className="flex gap-3 py-2">
+          <input type="checkbox" checked={task.payload.done} disabled={account.busy} onChange={() => account.toggle(task)} />{task.payload.title}
+        </label></li>)}</ul>
+        <div className="flex gap-6"><button disabled={account.busy} onClick={account.refresh}>Refresh</button><button disabled={account.busy} onClick={account.signOut}>Sign out</button></div>
+      </> : <form className="grid gap-4" onSubmit={async e => { e.preventDefault(); await account.signIn(email,password); setPassword(""); }}>
+        <input required className={input} aria-label="Email" type="email" autoComplete="username" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+        <input required className={input} aria-label="Password" type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
+        <button disabled={account.busy}>Sign in</button>
+      </form>}
+    </div>
+  </main>;
+}

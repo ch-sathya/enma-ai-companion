@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChatMessage } from "@/components/ChatMessage";
@@ -249,6 +250,7 @@ const VoiceHud = ({
 };
 
 export const Chat = () => {
+  const { state } = useLocation();
   const [settings, setSettings] =
     useState<ChatSettings>(loadSettings);
 
@@ -1239,6 +1241,7 @@ export const Chat = () => {
         <div className="px-4 pb-6 safe-bottom">
           <div className="max-w-3xl mx-auto">
             <ChatInput
+              initialText={typeof state?.draft === "string" ? state.draft : ""}
               onSend={handleSendMessage}
               onStop={stopGeneration}
               isLoading={isLoading}
