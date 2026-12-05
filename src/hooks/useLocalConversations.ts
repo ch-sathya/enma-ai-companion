@@ -24,7 +24,7 @@ interface LocalConversation {
 const STORAGE_KEY = "enma_conversations";
 const CURRENT_CONVERSATION_KEY = "enma_current_conversation_id";
 
-const loadFromStorage = (): LocalConversation[] => {
+export const loadFromStorage = (): LocalConversation[] => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     return stored ? JSON.parse(stored) : [];
@@ -49,7 +49,7 @@ const loadCurrentConversationId = (): string | null => {
   }
 };
 
-const saveCurrentConversationId = (conversationId: string | null): void => {
+export const saveCurrentConversationId = (conversationId: string | null): void => {
   try {
     if (conversationId) {
       localStorage.setItem(CURRENT_CONVERSATION_KEY, conversationId);
