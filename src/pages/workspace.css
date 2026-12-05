@@ -56,3 +56,18 @@
 .voice-bars{display:flex;align-items:center;gap:3px;height:26px}.voice-bars i{width:3px;height:20px;background:#d7b1a9;animation:voice-level .7s ease-in-out infinite alternate}@keyframes voice-level{to{transform:scaleY(.25)}}
 @media(max-width:640px){.atelier-layout>header{gap:12px}.atelier-cover h1{font-size:clamp(52px,12vw,76px)}.atelier-index{grid-template-columns:1fr;gap:0}.atelier-panel+.atelier-panel{border-top:1px solid #ffffff38}.studio-intro h1{font-size:clamp(35px,8vw,48px)}.studio-tools>*{border-bottom:1px solid #ffffff26}.studio-tools>*:nth-child(2){border-right:0}.studio-tools>*:last-child{border-bottom:1px solid #ffffff26}}
 @media(prefers-reduced-motion:reduce){.voice-bars i{animation:none}}
+.enma-studio .workbench-main{display:grid;grid-template-columns:150px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.workbench-main>.studio-header{grid-column:1/-1}.workbench-main>.studio-dock{grid-column:2}
+.workbench-rail{grid-column:1;grid-row:2/4;background:#171819;border-right:1px solid #ffffff20;padding:22px 10px;overflow:auto}
+.workbench-rail>*{display:flex;align-items:center;gap:10px;width:100%;padding:13px 8px;text-align:left;color:#d2d0c9;font-size:13px;border-bottom:1px solid #ffffff14}
+.workbench-rail svg{width:16px;height:16px;flex:none}.workbench-rail>*:hover{color:white;background:#ffffff0d}
+.workbench-transcript{max-width:880px;margin:auto;padding:32px clamp(16px,4vw,54px)}
+.transcript-title{font:500 clamp(28px,4vw,54px)/1.06 Georgia,serif;letter-spacing:-.045em;padding:6px 0 26px;overflow-wrap:anywhere}
+.transcript-entry{display:grid;grid-template-columns:62px minmax(0,1fr);padding:22px 0;border-top:1px solid #ffffff28;align-items:baseline}
+.transcript-entry .studio-author{font-size:11px;color:#f0eee7}.transcript-user .studio-author{color:#c6a198}.message-column{min-width:0;overflow-wrap:anywhere}.message-column .transcript-request,.message-column .studio-answer{padding:0;color:#eae8e1}
+.studio-sidebar>div>div:first-child{min-height:76px}.studio-sidebar>div>div:first-child span.font-bold{font:500 19px/1.1 Georgia,serif;letter-spacing:-.03em}
+.enma-studio .studio-sheet h2,.enma-studio .studio-sheet h3{font:500 clamp(24px,3vw,36px)/1.1 Georgia,serif;letter-spacing:-.045em}
+.enma-studio .studio-sheet>div{border-top:3px solid #c9c6ba;border-radius:3px;background:#1b1c1d}
+.enma-studio .studio-sheet input:not([type=checkbox]),.enma-studio .studio-sheet textarea{border-bottom-color:#aaa9a16b}
+.enma-studio .studio-composer{border-radius:8px;box-shadow:none}.enma-studio .voice-strip{border-radius:4px;border-left:3px solid #bf8074}
+@media(max-width:800px){.enma-studio .workbench-main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}.workbench-rail{grid-row:2;display:flex;overflow-x:auto;padding:0 8px;border-right:0;border-bottom:1px solid #ffffff26}.workbench-rail>*{width:auto;flex:none;gap:6px;border:0;padding:12px 9px}.workbench-main>.studio-dock{grid-column:1}.transcript-entry{display:block}.transcript-entry .studio-author{margin-bottom:10px}.workbench-transcript{padding-top:16px}}

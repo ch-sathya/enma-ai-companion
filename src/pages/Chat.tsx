@@ -779,7 +779,7 @@ export const Chat = () => {
       />
 
       <main
-        className={`min-w-0 flex-1 flex flex-col transition-all duration-300 ${
+        className={`workbench-main min-w-0 flex-1 flex flex-col transition-all duration-300 ${
           sidebarOpen
             ? "md:ml-72"
             : ""
@@ -915,6 +915,14 @@ export const Chat = () => {
               </button>
             </div>
         </header>
+              <nav className="workbench-rail" aria-label="Workspace tools">
+                <Link to="/library"><BookOpen/><span>Library</span></Link>
+                <button onClick={() => setTasksOpen(true)}><CheckSquare/><span>Tasks</span></button>
+                <button onClick={() => setMemoryOpen(true)}><Brain/><span>Memory</span></button>
+                <button onClick={() => setNotesOpen(true)}><NotebookPen/><span>Notes</span></button>
+                <button onClick={() => setModelPopupOpen(true)}><KeyRound/><span>Model &amp; prompt</span></button>
+                <button onClick={() => setPersonaPopupOpen(true)}><Settings/><span>Persona</span></button>
+              </nav>
 
         <div
           className="flex-1 overflow-y-auto scroll-smooth"
@@ -932,12 +940,7 @@ export const Chat = () => {
                 </div>
                 <div className="studio-dial" aria-hidden="true"><div className="studio-ring"/><div className="studio-needle"/><span/></div>
               </section>
-              <nav className="studio-tools" aria-label="Workspace tools">
-                <Link to="/library"><BookOpen/><span>Library</span><ArrowUpRight/></Link>
-                <button onClick={() => setTasksOpen(true)}><CheckSquare/><span>Tasks</span><ArrowUpRight/></button>
-                <button onClick={() => setMemoryOpen(true)}><Brain/><span>Memory</span><ArrowUpRight/></button>
-                <button onClick={() => setNotesOpen(true)}><NotebookPen/><span>Notes</span><ArrowUpRight/></button>
-              </nav>
+
               <DailyBriefing greeting={greeting} onOpenTasks={() => setTasksOpen(true)} onSuggest={handleSendMessage}/>
             </div>
           ) : (
@@ -963,8 +966,9 @@ export const Chat = () => {
                   duration: 0.25,
                   ease: "easeOut",
                 }}
-                className="max-w-3xl mx-auto px-4 py-8 space-y-6"
+                className="workbench-transcript"
               >
+                <h1 className="transcript-title">{conversations.find(item => item.id === currentConversationId)?.title || "Conversation"}</h1>
                 {messageElements}
 
                 {isLoading &&
