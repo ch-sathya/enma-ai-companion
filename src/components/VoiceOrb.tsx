@@ -1,6 +1,6 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Icosahedron, MeshDistortMaterial, Environment } from "@react-three/drei";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Float, Icosahedron, MeshDistortMaterial, Environment, Lightformer } from "@react-three/drei";
+import { Component, type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 interface VoiceOrbProps {
@@ -55,12 +55,23 @@ const Core = ({ activeRef, levelRef, speakingRef }: {
         <meshBasicMaterial color="#ffffff" wireframe transparent opacity={0.18} />
       </Icosahedron>
       {/* Boosted lights so the orb is visible on a pure black background */}
-      <pointLight position={[3, 2, 2]}   intensity={2.8} color="hsl(var(--enma-purple-glow))" />
-      <pointLight position={[-3, -1, -2]} intensity={2.2} color="hsl(var(--enma-gold-glow))" />
+      <pointLight position={[3, 2, 2]}   intensity={2.8} color="#ececec" />
+      <pointLight position={[-3, -1, -2]} intensity={2.2} color="#aaa" />
       <pointLight position={[0, 3, 1]}   intensity={1.5} color="#ffffff" />
     </Float>
   );
 };
+
+const OrbFallback = () => (
+  <div aria-hidden="true" className="m-auto h-3/4 w-3/4 rounded-full border border-white/30"
+    style={{ background: "radial-gradient(circle at 35% 30%, #eee, #777 22%, #242424 52%, #080808 75%, #888)" }} />
+);
+
+class OrbBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <OrbFallback /> : this.props.children; }
+}
 
 export const VoiceOrb = ({ active = false, speaking = false, level = 0, className }: VoiceOrbProps) => {
   // Refs to avoid Canvas re-renders on prop changes
@@ -73,13 +84,18 @@ export const VoiceOrb = ({ active = false, speaking = false, level = 0, classNam
 
   return (
     <div className={className} style={{ pointerEvents: "none" }}>
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 4.2], fov: 38 }} gl={{ antialias: true, alpha: true }}>
+      <OrbBoundary>
+      <Canvas fallback={<OrbFallback />} dpr={[1, 2]} camera={{ position: [0, 0, 4.2], fov: 38 }} gl={{ antialias: true, alpha: true }}>
         <Suspense fallback={null}>
           <ambientLight intensity={0.6} />
-          <Environment preset="city" />
+          <Environment resolution={64}>
+            <Lightformer position={[0, 3, -4]} intensity={3} scale={[8, 2, 1]} />
+            <Lightformer position={[-3, 0, 2]} intensity={2} scale={[2, 6, 1]} />
+          </Environment>
           <Core activeRef={activeRef} levelRef={levelRef} speakingRef={speakingRef} />
         </Suspense>
       </Canvas>
+      </OrbBoundary>
     </div>
   );
 };
@@ -102,7 +118,10 @@ export const useMicLevel = (enabled: boolean) => {
     (async () => {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        if (cancelled) return;
+        if (cancelled) {
+          stream.getTracks().forEach(track => track.stop());
+          return;
+        }
         ctx = new AudioContext();
         const src = ctx.createMediaStreamSource(stream);
         analyser = ctx.createAnalyser();
@@ -124,6 +143,7 @@ export const useMicLevel = (enabled: boolean) => {
         };
         tick();
       } catch {
+        if (cancelled) return;
         // permission denied — fall back to gentle idle pulse
         const start = performance.now();
         const tick = () => {

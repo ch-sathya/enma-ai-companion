@@ -8,43 +8,43 @@
 
 @layer base {
   :root {
-    /* Core — warm ink (Claude-like) */
-    --background: 40 8% 11%;
-    --foreground: 40 20% 94%;
+    /* Matte canvas and layered surfaces */
+    --background: 0 0% 3%;
+    --foreground: 0 0% 94%;
 
-    --card: 40 7% 14%;
-    --card-foreground: 40 20% 94%;
+    --card: 0 0% 14%;
+    --card-foreground: 0 0% 94%;
 
-    --popover: 40 7% 13%;
-    --popover-foreground: 40 20% 94%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 94%;
 
-    /* Primary — clay */
-    --primary: 15 63% 59%;
-    --primary-foreground: 40 20% 98%;
+    /* Silver actions */
+    --primary: 0 0% 94%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 40 6% 18%;
-    --secondary-foreground: 40 14% 86%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 86%;
 
-    --muted: 40 6% 20%;
-    --muted-foreground: 40 8% 62%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 62%;
 
-    --accent: 40 6% 22%;
-    --accent-foreground: 40 20% 96%;
+    --accent: 0 0% 22%;
+    --accent-foreground: 0 0% 96%;
 
-    --destructive: 0 65% 55%;
+    --destructive: 1 31% 57%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 6% 22%;
-    --input: 40 6% 18%;
-    --ring: 15 63% 59%;
+    --border: 0 0% 22%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 59%;
 
     --radius: 0.875rem;
 
     /* Accent hooks (kept for existing components) */
-    --enma-purple: 15 63% 59%;
-    --enma-purple-glow: 15 70% 64%;
-    --enma-gold: 35 40% 62%;
-    --enma-gold-glow: 35 50% 68%;
+    --enma-purple: 0 0% 59%;
+    --enma-purple-glow: 0 0% 64%;
+    --enma-gold: 0 0% 62%;
+    --enma-gold-glow: 0 0% 68%;
 
     /* Glass properties */
     --glass-blur: 18px;
@@ -62,14 +62,14 @@
     --glow-size: 200px;
 
     /* Sidebar */
-    --sidebar-background: 40 8% 9%;
-    --sidebar-foreground: 40 14% 88%;
-    --sidebar-primary: 15 63% 59%;
-    --sidebar-primary-foreground: 40 20% 98%;
-    --sidebar-accent: 40 6% 18%;
-    --sidebar-accent-foreground: 40 20% 96%;
-    --sidebar-border: 40 6% 20%;
-    --sidebar-ring: 15 63% 59%;
+    --sidebar-background: 0 0% 9%;
+    --sidebar-foreground: 0 0% 88%;
+    --sidebar-primary: 0 0% 59%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 18%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 0 0% 59%;
   }
 
 
@@ -465,7 +465,7 @@
 
   /* Enhanced success state */
   .success-glow {
-    box-shadow: 0 0 20px hsl(142 70% 45% / 0.3);
+    box-shadow: 0 0 20px hsl(0 0% 88% / 0.1);
   }
 
   /* Katana accent glow */

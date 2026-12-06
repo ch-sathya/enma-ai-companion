@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "ENMA",
+    "slug": "enma-companion",
+    "version": "0.1.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "app.enma.companion"
+    },
+    "android": {
+      "package": "app.enma.companion"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

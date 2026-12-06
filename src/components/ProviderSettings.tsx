@@ -296,7 +296,7 @@ export const ProviderSettings = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-lg"
+            role="dialog" aria-modal="true" aria-label="Model providers" className="studio-sheet fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-lg"
           >
             <GlassCard
               variant="clean"
@@ -370,7 +370,7 @@ export const ProviderSettings = ({
                   </div>
 
                   {detected ? (
-                    <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
+                    <p className="flex items-center gap-1.5 text-[11px] text-neutral-300">
                       <Check size={11} />
                       Recognised as {detected}
                     </p>
@@ -416,7 +416,7 @@ export const ProviderSettings = ({
                             </span>
 
                             {active && (
-                              <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-300">
+                              <span className="rounded bg-neutral-500/15 px-1.5 py-0.5 text-[10px] text-neutral-300">
                                 Active
                               </span>
                             )}
@@ -531,8 +531,8 @@ export const ProviderSettings = ({
                     className={[
                       "flex items-start gap-2 rounded-xl border p-3 text-xs",
                       testResult.ok
-                        ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-200"
-                        : "border-rose-500/20 bg-rose-500/10 text-rose-200",
+                        ? "border-neutral-500/20 bg-neutral-500/10 text-neutral-200"
+                        : "border-destructive/20 bg-destructive/10 text-destructive",
                     ].join(" ")}
                   >
                     {testResult.ok ? (

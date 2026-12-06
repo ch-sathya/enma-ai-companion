@@ -14,8 +14,9 @@ interface ThemeState {
 
 const read = (): ThemeState => {
   try {
+    const storedTheme = localStorage.getItem(LS_THEME);
     return {
-      theme: (localStorage.getItem(LS_THEME) as ThemeId) || DEFAULT_THEME,
+      theme: storedTheme === "graphite" ? storedTheme : DEFAULT_THEME,
       glow: Number(localStorage.getItem(LS_GLOW) ?? "0.15"),
       blur: Number(localStorage.getItem(LS_BLUR) ?? "20"),
     };
@@ -60,7 +61,10 @@ export const useTheme = () => {
   }, [state]);
 
   useEffect(() => {
-    const sync = () => setState(read());
+    const sync = () => {
+      const next = read();
+      setState(previous => previous.theme === next.theme && previous.glow === next.glow && previous.blur === next.blur ? previous : next);
+    };
     window.addEventListener(EVT, sync);
     window.addEventListener("storage", sync);
     return () => {

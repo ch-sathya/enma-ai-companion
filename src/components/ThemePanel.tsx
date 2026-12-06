@@ -19,6 +19,7 @@ export const ThemePanel = () => {
           return (
             <motion.button
               key={t.id}
+              aria-pressed={active}
               onClick={() => setTheme(t.id)}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
@@ -61,6 +62,7 @@ export const ThemePanel = () => {
           </div>
           <input
             type="range"
+            aria-label="Glow intensity"
             min={0}
             max={0.6}
             step={0.01}
@@ -81,6 +83,7 @@ export const ThemePanel = () => {
           </div>
           <input
             type="range"
+            aria-label="Glass blur"
             min={0}
             max={40}
             step={1}

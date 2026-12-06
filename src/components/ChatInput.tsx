@@ -29,6 +29,7 @@ const isValidFileType = (file: File): boolean => {
 };
 
 interface ChatInputProps {
+  initialText?: string;
   onSend: (message: string, attachments?: AttachedFile[]) => void;
   onStop?: () => void;
   isLoading?: boolean;
@@ -43,6 +44,7 @@ interface ChatInputProps {
 }
 
 export const ChatInput = ({
+  initialText = "",
   onSend,
   onStop,
   isLoading,
@@ -54,7 +56,7 @@ export const ChatInput = ({
   onVoiceToggle,
   onStopSpeaking,
 }: ChatInputProps) => {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialText);
   const [attachments, setAttachments] = useState<AttachedFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -222,7 +224,7 @@ export const ChatInput = ({
 
         <GlassCard 
           variant="clean" 
-          className={`rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
+          className={`studio-composer rounded-2xl transition-all duration-200 ${isFocused ? 'border-white/20' : ''}`}
         >
           {/* Attachments preview */}
           {attachments.length > 0 && (
@@ -240,7 +242,7 @@ export const ChatInput = ({
               onKeyDown={handleKeyDown}
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
-              placeholder="Message Enma..."
+              aria-label="Message ENMA" placeholder="Write to ENMA…"
               className="flex-1 bg-transparent resize-none outline-none text-foreground placeholder:text-muted-foreground/40 py-2 min-h-[40px] max-h-[200px]"
               rows={1}
             />
@@ -274,7 +276,7 @@ export const ChatInput = ({
               />
 
               {/* Voice button — permission-aware states */}
-              {isVoiceSupported && onVoiceToggle && (
+              {onVoiceToggle && (
                 <div className="flex items-center">
                   <AnimatePresence>
                     {isListening && (
@@ -289,9 +291,10 @@ export const ChatInput = ({
                     )}
                   </AnimatePresence>
                   <button
+                    disabled={!isSpeaking && isLoading}
                     onClick={isSpeaking ? onStopSpeaking : onVoiceToggle}
                     title={
-                      hasVoicePermission === false
+                      !isVoiceSupported ? "Voice input requires browser speech recognition over HTTPS" : hasVoicePermission === false
                         ? "Microphone access denied — click to retry"
                         : isListening
                         ? "Stop listening"
@@ -305,20 +308,20 @@ export const ChatInput = ({
                         : isSpeaking
                         ? "text-foreground bg-white/10"
                         : hasVoicePermission === false
-                        ? "text-rose-400/70 hover:text-rose-300 hover:bg-white/5"
+                        ? "text-destructive/70 hover:text-destructive hover:bg-white/5"
                         : hasVoicePermission === null
-                        ? "text-amber-400/70 hover:text-amber-300 hover:bg-white/5"
+                        ? "text-neutral-400/70 hover:text-neutral-300 hover:bg-white/5"
                         : "text-muted-foreground/60 hover:text-foreground hover:bg-white/5"
                     }`}
                   >
                     {isSpeaking ? <MicOff size={18} /> : <Mic size={18} />}
                     {/* Permission denied indicator dot */}
                     {hasVoicePermission === false && !isListening && !isSpeaking && (
-                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-400" />
+                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-destructive" />
                     )}
                     {/* Permission not-yet-asked indicator dot */}
                     {hasVoicePermission === null && !isListening && !isSpeaking && (
-                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-neutral-400" />
                     )}
                   </button>
                 </div>
@@ -351,9 +354,7 @@ export const ChatInput = ({
           </div>
         </GlassCard>
       </div>
-      <p className="text-xs text-muted-foreground/30 text-center mt-3">
-        Enma can make mistakes. Consider checking important information.
-      </p>
+
     </motion.div>
   );
 };

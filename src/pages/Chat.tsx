@@ -1,3 +1,4 @@
+import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChatMessage } from "@/components/ChatMessage";
@@ -7,8 +8,8 @@ import { PersonaPopup } from "@/components/PersonaPopup";
 import { ConversationSidebar } from "@/components/ConversationSidebar";
 import { SettingsPopup } from "@/components/SettingsPopup";
 import { ProviderSettings } from "@/components/ProviderSettings";
-import { EnmaLogo } from "@/components/EnmaLogo";
-import { SparkleEffect } from "@/components/SparkleEffect";
+import { GlassCore } from "@/components/WorkspaceNav";
+
 
 import { useLocalChat } from "@/hooks/useLocalChat";
 import { useLocalConversations } from "@/hooks/useLocalConversations";
@@ -21,7 +22,7 @@ import { getPersonaById, Persona } from "@/data/personas";
 
 import {
   Settings,
-  Sparkles,
+  PanelLeft, ArrowUpRight, BookOpen, CheckSquare, Brain, NotebookPen,
   KeyRound,
   RefreshCw,
   ChevronDown,
@@ -33,8 +34,8 @@ import { TasksPanel } from "@/components/assistant/TasksPanel";
 import { NotesPanel } from "@/components/assistant/NotesPanel";
 import { MemoryPanel } from "@/components/assistant/MemoryPanel";
 import { DailyBriefing } from "@/components/assistant/DailyBriefing";
-import { VoiceOrb, useMicLevel } from "@/components/VoiceOrb";
-import { VoiceWaveform } from "@/components/VoiceWaveform";
+
+
 
 interface ChatSettings {
   model: string;
@@ -118,137 +119,19 @@ const VoiceHud = ({
   interimTranscript = "",
   onStop,
 }: VoiceHudProps) => {
-  const active = listening || speaking;
-  const level = useMicLevel(listening);
-
-  const displayLevel = speaking
-    ? 0.4 + Math.abs(Math.sin(Date.now() / 220)) * 0.35
-    : level;
-
-  const hasText = interimTranscript.trim().length > 0;
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 16, scale: 0.96 }}
-      transition={{
-        type: "spring",
-        stiffness: 300,
-        damping: 28,
-      }}
-      className="pointer-events-none fixed bottom-[5.75rem] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3 w-full max-w-md px-4"
-    >
-      <AnimatePresence>
-        {hasText && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 6,
-              scale: 0.97,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: 4,
-              scale: 0.97,
-            }}
-            transition={{ duration: 0.18 }}
-            className="w-full"
-          >
-            <div className="mx-auto max-w-sm rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl px-4 py-2.5 shadow-2xl">
-              <p className="text-sm text-foreground/90 text-center leading-relaxed">
-                {interimTranscript}
-
-                {listening && (
-                  <motion.span
-                    className="inline-block w-0.5 h-4 bg-white/60 ml-0.5 align-middle rounded-full"
-                    animate={{
-                      opacity: [1, 0],
-                    }}
-                    transition={{
-                      duration: 0.6,
-                      repeat: Infinity,
-                      repeatType: "reverse",
-                    }}
-                  />
-                )}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <div className="flex items-center gap-4">
-        <div className="relative">
-          <div
-            className={`absolute inset-0 rounded-full blur-2xl transition-opacity duration-500 ${
-              speaking
-                ? "bg-[hsl(var(--enma-gold)/0.25)] opacity-100"
-                : "bg-[hsl(var(--enma-purple)/0.25)] opacity-100"
-            }`}
-          />
-
-          <VoiceOrb
-            className="relative h-20 w-20"
-            active={active}
-            speaking={speaking}
-            level={displayLevel}
-          />
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-center gap-2">
-            <motion.span
-              className={`w-1.5 h-1.5 rounded-full ${
-                speaking
-                  ? "bg-[hsl(var(--enma-gold))]"
-                  : "bg-[hsl(var(--enma-purple))]"
-              }`}
-              animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.7, 1, 0.7],
-              }}
-              transition={{
-                duration: 1.2,
-                repeat: Infinity,
-              }}
-            />
-
-            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/70">
-              {speaking ? "Speaking" : "Listening"}
-            </span>
-          </div>
-
-          <VoiceWaveform
-            level={displayLevel}
-            active={active}
-            bars={20}
-            className="h-6 w-28"
-          />
-
-          {listening && !hasText && (
-            <p className="text-[10px] text-muted-foreground/40 tracking-wide">
-              Speak now…
-            </p>
-          )}
-
-          {listening && hasText && (
-            <p className="text-[10px] text-muted-foreground/40 tracking-wide">
-              Pause to send
-            </p>
-          )}
-        </div>
+    <div className="voice-strip">
+      <span className="voice-bars" aria-hidden="true">{[1,2,3,4,5].map(i => <i key={i} style={{ animationDelay: i * -0.13 + "s" }}/>)}</span>
+      <div><strong>{listening ? "Listening" : "Reading aloud"}</strong>
+        {interimTranscript && <p>{interimTranscript}</p>}
       </div>
-    </motion.div>
+      <button onClick={onStop}>{speaking ? "Stop playback" : "Finish dictation"}</button>
+    </div>
   );
 };
 
 export const Chat = () => {
+  const { state } = useLocation();
   const [settings, setSettings] =
     useState<ChatSettings>(loadSettings);
 
@@ -666,6 +549,7 @@ export const Chat = () => {
 
   const voice = useVoice({
     onTranscript: handleVoiceTranscript,
+    wakeWordEnabled: preferences.wake_word_enabled,
     voiceEnabled:
       preferences.voice_enabled,
     preferredVoice:
@@ -701,11 +585,11 @@ export const Chat = () => {
     if (
       last.role === "assistant" &&
       last.content &&
-      last.content !==
+      last.id !==
         lastSpokenRef.current
     ) {
       lastSpokenRef.current =
-        last.content;
+        last.id;
 
       voice.speak(last.content);
 
@@ -849,8 +733,9 @@ export const Chat = () => {
     return `Good evening${nameGreeting}!`;
   }, [preferences.display_name]);
 
+  const coreState = voice.isListening ? "Listening" : voice.isSpeaking ? "Speaking" : isLoading ? "Processing" : "Idle";
   return (
-    <div className="h-screen flex overflow-hidden">
+    <div className="enma-studio flex overflow-hidden">
       <ConversationSidebar
         isOpen={sidebarOpen}
         onToggle={() =>
@@ -894,28 +779,18 @@ export const Chat = () => {
       />
 
       <main
-        className={`flex-1 flex flex-col transition-all duration-300 ${
+        className={`workbench-main min-w-0 flex-1 flex flex-col transition-all duration-300 ${
           sidebarOpen
-            ? "md:ml-[280px]"
+            ? "md:ml-72"
             : ""
         }`}
       >
-        {!sidebarOpen && (
-          <div className="h-14 flex-shrink-0 flex items-center justify-between px-4 border-b border-white/5 safe-top">
-            {/* Logo */}
-            <button
-              onClick={() =>
-                setSidebarOpen(true)
-              }
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-              title="Open sidebar"
-            >
-              <EnmaLogo
-                size="sm"
-                asLink={false}
-              />
-            </button>
-
+        <header className="studio-header safe-top">
+          <div className="flex items-center gap-3 min-w-0">
+            <button aria-label="Toggle conversation history" onClick={() => setSidebarOpen(!sidebarOpen)}><PanelLeft size={19}/></button>
+            <Link to="/" className="edition-brand studio-brand" aria-label="Command center"><img src={import.meta.env.BASE_URL + "enma-logo.svg"} alt="" width={28} height={28} /><span>ENMA</span></Link>
+            <span className="studio-path">/ Conversations</span>
+          </div>
             {/* Right controls */}
             <div className="flex items-center gap-2">
               {/* =====================================================
@@ -1011,8 +886,8 @@ export const Chat = () => {
                 }
                 className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-all border ${
                   isReady
-                    ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20"
-                    : "bg-amber-500/10 border-amber-500/20 text-amber-300 hover:bg-amber-500/20"
+                    ? "bg-neutral-500/10 border-neutral-500/20 text-neutral-300 hover:bg-neutral-500/20"
+                    : "bg-neutral-500/10 border-neutral-500/20 text-neutral-300 hover:bg-neutral-500/20"
                 }`}
                 title="Configure model provider"
               >
@@ -1039,8 +914,15 @@ export const Chat = () => {
                 <Settings size={18} />
               </button>
             </div>
-          </div>
-        )}
+        </header>
+              <nav className="workbench-rail" aria-label="Workspace tools">
+                <Link to="/library"><BookOpen/><span>Library</span></Link>
+                <button onClick={() => setTasksOpen(true)}><CheckSquare/><span>Tasks</span></button>
+                <button onClick={() => setMemoryOpen(true)}><Brain/><span>Memory</span></button>
+                <button onClick={() => setNotesOpen(true)}><NotebookPen/><span>Notes</span></button>
+                <button onClick={() => setModelPopupOpen(true)}><KeyRound/><span>Model &amp; prompt</span></button>
+                <button onClick={() => setPersonaPopupOpen(true)}><Settings/><span>Persona</span></button>
+              </nav>
 
         <div
           className="flex-1 overflow-y-auto scroll-smooth"
@@ -1049,151 +931,17 @@ export const Chat = () => {
           }}
         >
           {messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-6 text-center">
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                className="flex flex-col items-center text-center max-w-2xl w-full"
-              >
-                <div className="relative">
-                  <EnmaLogo
-                    size="lg"
-                    centered
-                    asLink={false}
-                  />
-
-                  <SparkleEffect
-                    isActive={isLoading}
-                  />
+            <div className="studio-start">
+              <section className="studio-hero">
+                <div className="studio-intro">
+                  <span className="studio-status" role="status"><i />{coreState}</span>
+                  <h1>Conversation studio.</h1>
+                  <p>{greeting} Where shall we begin?</p>
                 </div>
+                <GlassCore />
+              </section>
 
-                <p className="text-lg text-foreground mt-3">
-                  {greeting}
-                </p>
-
-                <p className="text-muted-foreground mt-1 mb-6">
-                  How can I help you today?
-                </p>
-
-                {!isReady && (
-                  <motion.button
-                    initial={{
-                      opacity: 0,
-                      y: 10,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    transition={{
-                      delay: 0.2,
-                    }}
-                    onClick={() =>
-                      setProviderSettingsOpen(
-                        true
-                      )
-                    }
-                    className="mb-6 group inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-foreground text-background font-medium hover:opacity-90 transition-all"
-                  >
-                    <Sparkles size={16} />
-                    Connect your model
-                  </motion.button>
-                )}
-
-                <DailyBriefing
-                  greeting={greeting}
-                  onOpenTasks={() =>
-                    setTasksOpen(true)
-                  }
-                  onSuggest={(p) =>
-                    handleSendMessage(p)
-                  }
-                />
-
-                <div className="flex flex-wrap justify-center gap-2 w-full mt-6">
-                  {[
-                    "What's on my plate today?",
-                    "Help me plan this week",
-                    "Brainstorm ideas with me",
-                  ].map((s, i) => (
-                    <motion.button
-                      key={s}
-                      initial={{
-                        opacity: 0,
-                        y: 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      transition={{
-                        delay:
-                          0.3 +
-                          i * 0.1,
-                        duration: 0.3,
-                      }}
-                      onClick={() =>
-                        handleSendMessage(s)
-                      }
-                      className="px-4 py-2 text-sm text-muted-foreground bg-white/5 rounded-full hover:bg-white/10 hover:text-foreground transition-all border border-white/10 hover:scale-105 hover:border-white/20"
-                    >
-                      {s}
-                    </motion.button>
-                  ))}
-                </div>
-
-                <motion.div
-                  initial={{
-                    opacity: 0,
-                  }}
-                  animate={{
-                    opacity: 1,
-                  }}
-                  transition={{
-                    delay: 0.7,
-                    duration: 0.4,
-                  }}
-                  className="mt-8 flex items-center gap-2 text-muted-foreground/60"
-                >
-                  <div className="flex gap-1">
-                    {[0, 0.2, 0.4].map(
-                      (d) => (
-                        <motion.span
-                          key={d}
-                          className="w-1.5 h-1.5 bg-current rounded-full"
-                          animate={{
-                            opacity: [
-                              0.3,
-                              1,
-                              0.3,
-                            ],
-                          }}
-                          transition={{
-                            duration: 1.4,
-                            repeat:
-                              Infinity,
-                            delay: d,
-                          }}
-                        />
-                      )
-                    )}
-                  </div>
-
-                  <span className="text-xs">
-                    {ollamaConnected
-                      ? `Ollama · ${settings.model}`
-                      : isReady
-                      ? `Ready · ${activeProvider?.name}`
-                      : "Demo mode — connect a key for real AI"}
-                  </span>
-                </motion.div>
-              </motion.div>
+              <DailyBriefing greeting={greeting} onOpenTasks={() => setTasksOpen(true)} onSuggest={handleSendMessage}/>
             </div>
           ) : (
             <AnimatePresence mode="wait">
@@ -1218,8 +966,9 @@ export const Chat = () => {
                   duration: 0.25,
                   ease: "easeOut",
                 }}
-                className="max-w-3xl mx-auto px-4 py-8 space-y-6"
+                className="workbench-transcript"
               >
+                <h1 className="transcript-title">{conversations.find(item => item.id === currentConversationId)?.title || "Conversation"}</h1>
                 {messageElements}
 
                 {isLoading &&
@@ -1236,9 +985,31 @@ export const Chat = () => {
           )}
         </div>
 
-        <div className="px-4 pb-6 safe-bottom">
+        <div className="studio-dock safe-bottom">
+        {/* Voice HUD */}
+        <AnimatePresence>
+          {(voice.isListening ||
+            voice.isSpeaking) && (
+            <VoiceHud
+              listening={
+                voice.isListening
+              }
+              speaking={
+                voice.isSpeaking
+              }
+              interimTranscript={voice.interimTranscript || (preferences.wake_word_enabled && voice.isListening ? "Say Enma, then your request." : "")}
+              onStop={
+                voice.isListening
+                  ? voice.stopListening
+                  : voice.stopSpeaking
+              }
+            />
+          )}
+        </AnimatePresence>
+          <div className="studio-dock-label"><span>Message console</span><span aria-live="polite">{coreState} · {isReady ? activeProvider?.name : "Demo mode"}</span></div>
           <div className="max-w-3xl mx-auto">
             <ChatInput
+              initialText={typeof state?.draft === "string" ? state.draft : ""}
               onSend={handleSendMessage}
               onStop={stopGeneration}
               isLoading={isLoading}
@@ -1267,28 +1038,6 @@ export const Chat = () => {
           </div>
         </div>
 
-        {/* Voice HUD */}
-        <AnimatePresence>
-          {(voice.isListening ||
-            voice.isSpeaking) && (
-            <VoiceHud
-              listening={
-                voice.isListening
-              }
-              speaking={
-                voice.isSpeaking
-              }
-              interimTranscript={
-                voice.interimTranscript
-              }
-              onStop={
-                voice.isListening
-                  ? voice.stopListening
-                  : voice.stopSpeaking
-              }
-            />
-          )}
-        </AnimatePresence>
       </main>
 
       {/* Model Popup */}

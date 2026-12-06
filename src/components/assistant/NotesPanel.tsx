@@ -30,7 +30,7 @@ export const NotesPanel = ({ isOpen, onClose }: Props) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="fixed left-4 right-4 top-[6%] z-50 mx-auto max-w-3xl"
+            role="dialog" aria-modal="true" aria-label="Notes" className="studio-sheet fixed left-4 right-4 top-[6%] z-50 mx-auto max-w-3xl"
           >
             <GlassCard variant="clean" className="flex flex-col max-h-[calc(100dvh-4rem)] overflow-hidden border border-white/10 rounded-2xl shadow-2xl">
               <div className="flex-shrink-0 flex items-center justify-between p-4 border-b border-white/5">
@@ -38,7 +38,7 @@ export const NotesPanel = ({ isOpen, onClose }: Props) => {
                   <div className="p-1.5 rounded-lg bg-white/5"><NotebookPen size={16} /></div>
                   <h2 className="font-medium text-foreground">Notes</h2>
                 </div>
-                <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground"><X size={18} /></button>
+                <button aria-label="Close Notes" onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground"><X size={18} /></button>
               </div>
 
               <div className="flex-1 min-h-0 grid grid-cols-1 sm:grid-cols-[200px_1fr]">

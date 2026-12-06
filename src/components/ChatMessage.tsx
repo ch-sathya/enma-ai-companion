@@ -6,8 +6,6 @@ import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { Copy, Check, User, RefreshCw, Pencil, FileText, File } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import enmaKatanaLogo from "@/assets/enma-katana-logo.png";
-import { useTransparentImage } from "@/hooks/useTransparentImage";
 
 interface Attachment {
   url: string;
@@ -33,7 +31,6 @@ const ChatMessageComponent = ({
   onEdit 
 }: ChatMessageProps) => {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
-  const assistantLogoSrc = useTransparentImage(enmaKatanaLogo);
 
   const copyToClipboard = async (code: string) => {
     await navigator.clipboard.writeText(code);
@@ -85,34 +82,18 @@ const ChatMessageComponent = ({
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={cn("flex gap-3 group", isUser ? "flex-row-reverse" : "flex-row")}
+      className={cn("transcript-entry group", isUser && "transcript-user")}
     >
-      {/* Avatar */}
-      {isUser ? (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-primary/20 text-primary">
-          <User size={16} />
-        </div>
-      ) : (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border border-border/40 bg-transparent overflow-hidden">
-          <img
-            src={assistantLogoSrc}
-            alt="Enma"
-            className="w-full h-full object-cover scale-150"
-          />
-        </div>
-      )}
-
-      {/* Message content */}
-      <div className={cn("flex-1 max-w-[80%]", isUser ? "flex flex-col items-end" : "")}>
-        {/* Attachments */}
+      <div className="studio-author">{isUser ? "You" : "ENMA"}</div>
+      <div className="message-column">
         {renderAttachments()}
 
         <div
           className={cn(
             "rounded-2xl px-4 py-3",
             isUser
-              ? "glass-strong rounded-br-md text-foreground"
-              : "glass-subtle rounded-bl-md"
+              ? "transcript-request"
+              : "studio-answer rounded-bl-md"
           )}
         >
           {isStreaming && !content ? (
@@ -141,7 +122,7 @@ const ChatMessageComponent = ({
                               className="text-muted-foreground hover:text-foreground transition-colors"
                             >
                               {copiedCode === codeString ? (
-                                <Check size={14} className="text-emerald-400" />
+                                <Check size={14} className="text-neutral-400" />
                               ) : (
                                 <Copy size={14} />
                               )}
@@ -239,7 +220,7 @@ const ChatMessageComponent = ({
               title="Copy"
             >
             {copiedCode === content ? (
-              <Check size={14} className="text-emerald-400" />
+              <Check size={14} className="text-neutral-400" />
             ) : (
                 <Copy size={14} />
               )}
