@@ -7,7 +7,7 @@ const destinations = [
 
 export function WorkspaceNav() {
   return <header className="edition-header">
-    <NavLink to="/" aria-label="ENMA home" className="edition-brand"><i aria-hidden="true"/> ENMA</NavLink>
+    <NavLink to="/" aria-label="ENMA home" className="edition-brand"><img src={import.meta.env.BASE_URL + "enma-logo.svg"} alt="" width={28} height={28} /> ENMA</NavLink>
     <nav aria-label="Workspace navigation">{destinations.map(([to, label]) =>
       <NavLink key={to} to={to} end>{label}</NavLink>)}</nav>
   </header>;

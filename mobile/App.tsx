@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, FlatList, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Pressable, FlatList, SafeAreaView, StyleSheet, Text, TextInput, View } from "react-native";
 import { randomUUID } from "expo-crypto";
 import { useAccountTasks } from "./shared/useAccountTasks";
 
@@ -16,7 +16,7 @@ export default function App() {
   const [password, setPassword] = useState("");
   const [title, setTitle] = useState("");
   return <SafeAreaView style={s.frame}><View style={s.body}>
-    <Text style={s.heading}>ENMA</Text><Text accessibilityRole="header" style={s.title}>Account tasks</Text>
+    <View style={{flexDirection:"row",alignItems:"center",gap:8}}><Image source={require("./assets/icon.png")} style={{width:38,height:38,borderRadius:9}} /><Text style={s.heading}>ENMA</Text></View><Text accessibilityRole="header" style={s.title}>Account tasks</Text>
     {account.error ? <Text accessibilityRole="alert" style={s.text}>{account.error}</Text> : null}
     {account.signedIn ? <>
       <TextInput accessibilityLabel="Task title" placeholder="Task title" placeholderTextColor="#999" style={s.input} value={title} onChangeText={setTitle} />

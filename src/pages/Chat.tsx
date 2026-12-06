@@ -788,7 +788,7 @@ export const Chat = () => {
         <header className="studio-header safe-top">
           <div className="flex items-center gap-3 min-w-0">
             <button aria-label="Toggle conversation history" onClick={() => setSidebarOpen(!sidebarOpen)}><PanelLeft size={19}/></button>
-            <Link to="/" className="edition-brand studio-brand" aria-label="Command center"><i aria-hidden="true"/><span>ENMA</span></Link>
+            <Link to="/" className="edition-brand studio-brand" aria-label="Command center"><img src={import.meta.env.BASE_URL + "enma-logo.svg"} alt="" width={28} height={28} /><span>ENMA</span></Link>
             <span className="studio-path">/ Conversations</span>
           </div>
             {/* Right controls */}
