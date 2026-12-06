@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import "./workspace-nav.css";
+
 
 const destinations = [
   ["/", "Command center"], ["/chat", "Chat"], ["/library", "Document library"], ["/account-tasks", "Account tasks"],
@@ -13,8 +13,6 @@ export function WorkspaceNav() {
   </header>;
 }
 
-export function SilverFold() {
-  return <div className="silver-fold" aria-hidden="true">
-    {Array.from({ length: 25 }, (_, i) => <i key={i} style={{ transform: `translate(-50%, -50%) rotate(${i * 5 - 60}deg) scaleX(${0.63 + i / 75})` }} />)}
-  </div>;
+export function GlassCore() {
+  return <div className="glass-core" aria-hidden="true"><i/><i/><i/></div>;
 }

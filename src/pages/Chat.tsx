@@ -8,7 +8,7 @@ import { PersonaPopup } from "@/components/PersonaPopup";
 import { ConversationSidebar } from "@/components/ConversationSidebar";
 import { SettingsPopup } from "@/components/SettingsPopup";
 import { ProviderSettings } from "@/components/ProviderSettings";
-import "./workspace.css";
+import { GlassCore } from "@/components/WorkspaceNav";
 
 
 import { useLocalChat } from "@/hooks/useLocalChat";
@@ -935,10 +935,10 @@ export const Chat = () => {
               <section className="studio-hero">
                 <div className="studio-intro">
                   <span className="studio-status" role="status"><i />{coreState}</span>
-                  <h1>Conversation<br/><em>studio.</em></h1>
+                  <h1>Conversation studio.</h1>
                   <p>{greeting} Where shall we begin?</p>
                 </div>
-                <div className="studio-dial" aria-hidden="true"><div className="studio-ring"/><div className="studio-needle"/><span/></div>
+                <GlassCore />
               </section>
 
               <DailyBriefing greeting={greeting} onOpenTasks={() => setTasksOpen(true)} onSuggest={handleSendMessage}/>

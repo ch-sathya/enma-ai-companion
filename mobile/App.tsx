@@ -33,10 +33,10 @@ export default function App() {
   </View></SafeAreaView>;
 }
 const s = StyleSheet.create({
-  frame: { flex: 1, backgroundColor: "#121212" }, body: { flex: 1, padding: 24, gap: 14 },
+  frame: { flex: 1, backgroundColor: "#080808" }, body: { flex: 1, margin: 14, padding: 20, gap: 14, backgroundColor: "rgba(255,255,255,0.065)", borderWidth: 1, borderColor: "#393939", borderRadius: 24 },
   heading: { color: "white", fontSize: 15, fontWeight: "800", letterSpacing: 3 }, text: { color: "#ddd", fontSize: 18 },
-  title: { color: "#edeae0", fontFamily: "serif", fontSize: 44, letterSpacing: -2 },
-  action: { minHeight: 46, justifyContent: "center", borderBottomWidth: 1, borderColor: "#555550", paddingHorizontal: 6 },
-  actionText: { color: "#e6e2d8", fontSize: 16, fontWeight: "500" },
+  title: { color: "#f5f5f5", fontWeight: "500", fontSize: 38, letterSpacing: -2 },
+  action: { minHeight: 46, justifyContent: "center", borderWidth: 1, borderColor: "#414141", borderRadius: 14, backgroundColor: "#232323", paddingHorizontal: 16 },
+  actionText: { color: "#ebebeb", fontSize: 16, fontWeight: "500" },
   input: { color: "white", borderColor: "#555", borderWidth: 1, borderRadius: 12, padding: 12 },
 });

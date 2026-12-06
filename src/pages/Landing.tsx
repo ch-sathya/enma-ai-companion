@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { WorkspaceNav, SilverFold } from "@/components/WorkspaceNav";
+import { WorkspaceNav, GlassCore } from "@/components/WorkspaceNav";
 import { useTasks } from "@/hooks/useTasks";
 import { loadFromStorage, saveCurrentConversationId } from "@/hooks/useLocalConversations";
 
@@ -25,12 +25,12 @@ export default function Landing() {
         <WorkspaceNav />
         <section className="atelier-cover">
           <div>
-            <h1>Command<br/><em>center.</em></h1>
+            <h1>Command center</h1>
             <Link to="/chat" className="mt-6 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-black">
               Open chat <ArrowUpRight size={16} />
             </Link>
           </div>
-          <SilverFold />
+          <GlassCore />
         </section>
         <div className="atelier-index">
           <section className={panel}>

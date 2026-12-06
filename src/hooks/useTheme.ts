@@ -60,7 +60,10 @@ export const useTheme = () => {
   }, [state]);
 
   useEffect(() => {
-    const sync = () => setState(read());
+    const sync = () => {
+      const next = read();
+      setState(previous => previous.theme === next.theme && previous.glow === next.glow && previous.blur === next.blur ? previous : next);
+    };
     window.addEventListener(EVT, sync);
     window.addEventListener("storage", sync);
     return () => {

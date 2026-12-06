@@ -70,19 +70,19 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
   },
   monochrome: {
     id: "monochrome",
-    name: "Monochrome",
-    description: "Original Enma — pure black & white with katana accents",
-    swatch: ["#000000", "#0a0a0a", "#9b72cf", "#d4af37"],
+    name: "Black glass",
+    description: "Smoked glass, white type and silver reflections",
+    swatch: ["#080808", "#252525", "#aaaaaa", "#ffffff"],
     vars: {
       background: "0 0% 0%",
       foreground: "0 0% 95%",
       card: "0 0% 6%",
       primary: "0 0% 100%",
       primaryForeground: "0 0% 0%",
-      accent1: "270 45% 55%",
-      accent1Glow: "270 50% 60%",
-      accent2: "43 74% 49%",
-      accent2Glow: "43 80% 55%",
+      accent1: "0 0% 75%",
+      accent1Glow: "0 0% 85%",
+      accent2: "0 0% 70%",
+      accent2Glow: "0 0% 88%",
       ring: "0 0% 100%",
     },
   },
@@ -180,4 +180,4 @@ export const THEMES: Record<ThemeId, ThemeDef> = {
 
 export const THEME_LIST = Object.values(THEMES);
 
-export const DEFAULT_THEME: ThemeId = "clay";
+export const DEFAULT_THEME: ThemeId = "monochrome";
