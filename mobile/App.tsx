@@ -17,7 +17,7 @@ export default function App() {
   const [title, setTitle] = useState("");
   return <SafeAreaView style={s.frame}><View style={s.body}>
     <View style={{flexDirection:"row",alignItems:"center",gap:8}}><Image source={require("./assets/icon.png")} style={{width:38,height:38,borderRadius:9}} /><Text style={s.heading}>ENMA</Text></View><Text accessibilityRole="header" style={s.title}>Account tasks</Text>
-    {account.error ? <Text accessibilityRole="alert" style={s.text}>{account.error}</Text> : null}
+    {account.error ? <Text accessibilityRole="alert" style={s.error}>{account.error}</Text> : null}
     {account.signedIn ? <>
       <TextInput accessibilityLabel="Task title" placeholder="Task title" placeholderTextColor="#999" style={s.input} value={title} onChangeText={setTitle} />
       <Action title="Add task" disabled={account.busy || !title.trim()} onPress={async () => { if (await account.add(title)) setTitle(""); }} />
@@ -35,6 +35,7 @@ export default function App() {
 const s = StyleSheet.create({
   frame: { flex: 1, backgroundColor: "#080808" }, body: { flex: 1, margin: 14, padding: 20, gap: 14, backgroundColor: "rgba(255,255,255,0.065)", borderWidth: 1, borderColor: "#393939", borderRadius: 24 },
   heading: { color: "white", fontSize: 15, fontWeight: "800", letterSpacing: 3 }, text: { color: "#ddd", fontSize: 18 },
+  error: { color: "#ebebeb", borderLeftWidth: 2, borderColor: "#b97775", paddingLeft: 10, fontSize: 16 },
   title: { color: "#f5f5f5", fontWeight: "500", fontSize: 38, letterSpacing: -2 },
   action: { minHeight: 46, justifyContent: "center", borderWidth: 1, borderColor: "#414141", borderRadius: 14, backgroundColor: "#232323", paddingHorizontal: 16 },
   actionText: { color: "#ebebeb", fontSize: 16, fontWeight: "500" },

@@ -233,8 +233,8 @@ export const ConversationSidebar = ({
                   onClick={handleClearAll}
                   className={`flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-all ${
                     confirmClearAll
-                      ? "text-rose-400 bg-rose-500/10 border border-rose-500/20"
-                      : "text-muted-foreground/40 hover:text-rose-400 hover:bg-white/5"
+                      ? "text-destructive bg-destructive/10 border border-destructive/20"
+                      : "text-muted-foreground/40 hover:text-destructive hover:bg-white/5"
                   }`}
                   title="Delete all conversations"
                 >
@@ -309,7 +309,7 @@ export const ConversationSidebar = ({
                         </button>
                         <button
                           onClick={e => { e.stopPropagation(); onDeleteConversation(conv.id); }}
-                          className="p-1.5 rounded-lg hover:bg-rose-500/15 text-muted-foreground/50 hover:text-rose-400 transition-all"
+                          className="p-1.5 rounded-lg hover:bg-destructive/15 text-muted-foreground/50 hover:text-destructive transition-all"
                           title="Delete conversation"
                         >
                           <Trash2 size={11} />
@@ -327,7 +327,7 @@ export const ConversationSidebar = ({
             {/* Provider status */}
             <button onClick={onOpenProviders}
               className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] hover:border-white/[0.12] transition-all text-left">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${isReady ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-400"}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 ${isReady ? "bg-neutral-500/15 text-neutral-400" : "bg-neutral-500/15 text-neutral-400"}`}>
                 {isReady ? <Cpu size={14} /> : <KeyRound size={14} />}
               </div>
               <div className="flex-1 min-w-0">
@@ -338,7 +338,7 @@ export const ConversationSidebar = ({
                   {isReady ? modelLabel : "Bring your own API key"}
                 </p>
               </div>
-              <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isReady ? "bg-emerald-400" : "bg-amber-400"}`} />
+              <div className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isReady ? "bg-neutral-400" : "bg-neutral-400"}`} />
             </button>
 
             {/* Install desktop app */}

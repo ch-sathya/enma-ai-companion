@@ -122,7 +122,7 @@ const ChatMessageComponent = ({
                               className="text-muted-foreground hover:text-foreground transition-colors"
                             >
                               {copiedCode === codeString ? (
-                                <Check size={14} className="text-emerald-400" />
+                                <Check size={14} className="text-neutral-400" />
                               ) : (
                                 <Copy size={14} />
                               )}
@@ -220,7 +220,7 @@ const ChatMessageComponent = ({
               title="Copy"
             >
             {copiedCode === content ? (
-              <Check size={14} className="text-emerald-400" />
+              <Check size={14} className="text-neutral-400" />
             ) : (
                 <Copy size={14} />
               )}

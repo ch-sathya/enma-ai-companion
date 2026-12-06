@@ -172,7 +172,7 @@ export const ModelPopup = ({
                     className="bg-white/5 border-white/10 focus:border-white/20 rounded-xl font-mono text-xs"
                   />
                   {localCustomModel.trim() && (
-                    <p className="text-[11px] text-emerald-400/80">
+                    <p className="text-[11px] text-neutral-400/80">
                       Will use: <span className="font-mono">{localCustomModel.trim()}</span>
                     </p>
                   )}

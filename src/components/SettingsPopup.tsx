@@ -362,7 +362,7 @@ export const SettingsPopup = ({
                                                   </div>
                                                   <p className="text-[10px] text-muted-foreground/50 mt-0.5">
                                                     {getVoiceDescription(voice)}
-                                                    {voice.localService && <span className="ml-1.5 text-emerald-400/60">· Offline</span>}
+                                                    {voice.localService && <span className="ml-1.5 text-neutral-400/60">· Offline</span>}
                                                   </p>
                                                 </div>
                                                 <button onClick={e => { e.stopPropagation(); if (playing) { window.speechSynthesis.cancel(); setPreviewPlaying(null); } else { previewVoice(voice.name); } }}

@@ -105,7 +105,7 @@ export const MemoryPanel = ({ isOpen, onClose }: Props) => {
                     <div
                       key={m.id}
                       className={`group flex items-start gap-2 p-3 rounded-xl border transition-colors ${
-                        m.pinned ? "bg-amber-500/10 border-amber-500/20" : "bg-white/5 border-white/5 hover:border-white/10"
+                        m.pinned ? "bg-neutral-500/10 border-neutral-500/20" : "bg-white/5 border-white/5 hover:border-white/10"
                       }`}
                     >
                       <div className="flex-1 min-w-0">

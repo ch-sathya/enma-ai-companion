@@ -886,8 +886,8 @@ export const Chat = () => {
                 }
                 className={`px-2.5 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition-all border ${
                   isReady
-                    ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-300 hover:bg-emerald-500/20"
-                    : "bg-amber-500/10 border-amber-500/20 text-amber-300 hover:bg-amber-500/20"
+                    ? "bg-neutral-500/10 border-neutral-500/20 text-neutral-300 hover:bg-neutral-500/20"
+                    : "bg-neutral-500/10 border-neutral-500/20 text-neutral-300 hover:bg-neutral-500/20"
                 }`}
                 title="Configure model provider"
               >

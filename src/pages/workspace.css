@@ -5,7 +5,7 @@
   --shine: inset 0 1px 0 rgb(255 255 255 / .08), 0 14px 36px rgb(0 0 0 / .24);
   --scene: radial-gradient(ellipse at 72% -12%, #3b3b3b, transparent 53%), radial-gradient(ellipse at 7% 85%, #232323, transparent 48%), #080808;
 }
-.atelier-home,.enma-studio {color:#f4f4f4;background:var(--scene);font-family:Inter,"Helvetica Neue",Arial,sans-serif;--foreground:0 0% 94%;--background:0 0% 5%;--muted-foreground:0 0% 70%;--primary:0 0% 92%;--enma-purple:0 0% 75%;--enma-gold:0 0% 80%;color-scheme:dark}
+.atelier-home,.enma-studio {color:hsl(var(--foreground));background:var(--scene);font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--foreground:0 0% 94%;--background:0 0% 5%;--muted-foreground:0 0% 70%;--primary:0 0% 92%;--enma-purple:0 0% 75%;--enma-gold:0 0% 80%;color-scheme:dark}
 .atelier-home{min-height:100dvh;padding:24px clamp(16px,5vw,84px) 52px}.atelier-layout{max-width:1220px;margin:auto}
 .edition-header,.studio-header,.workbench-rail,.atelier-cover,.atelier-panel,.edition-work,.studio-hero,.workbench-transcript,.enma-studio .studio-composer,.voice-strip,.enma-studio .studio-sheet>div,.studio-sidebar>div {
   background:var(--pane);border:var(--edge);box-shadow:var(--shine);backdrop-filter:blur(var(--glass-blur,22px));-webkit-backdrop-filter:blur(var(--glass-blur,22px));border-radius:22px;
@@ -41,6 +41,16 @@
 @media(max-width:600px){.edition-header{align-items:flex-start;flex-direction:column}.edition-header nav{gap:0}.edition-header nav a{font-size:12px;padding:6px}.atelier-home{padding:12px}.studio-brand span{display:none}.studio-header{padding:6px 10px}.studio-header select{max-width:85px}.atelier-cover,.studio-hero{grid-template-columns:1.3fr 1fr;padding:19px;min-height:190px}.studio-intro h1{font-size:33px}.enma-studio .studio-sheet{inset:auto 0 0;width:100%;height:min(86dvh,740px)}.studio-sheet>div{padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){.voice-bars i{animation:none}}
 
-/* Neutral chrome preserves the original colors of uploaded content. */
-.enma-studio :is(.studio-header,.studio-dock,.studio-sheet,.studio-sidebar) :is(button,svg,input[type=range],input[type=checkbox]){filter:grayscale(1)}
 .enma-studio .studio-dock .studio-composer{background:var(--pane);border:var(--edge);box-shadow:var(--shine)}
+
+
+:root[data-theme="graphite"] {
+  --scene: radial-gradient(ellipse at 72% -12%, #414141, transparent 54%), #111;
+  --pane: linear-gradient(125deg, #ffffff0e, transparent 64%), rgb(34 34 34 / .84);
+}
+.edition-brand i,.studio-status i { background-color: #c6c6c6; }
+.voice-strip .voice-bars i:first-child { background-color: #b97775; }
+.atelier-home [role="alert"],.enma-studio [role="alert"] { border-inline-start: 2px solid #b97775; padding-inline-start: .75rem; }
+@supports not (backdrop-filter: blur(1px)) {
+  :root { --pane: linear-gradient(125deg,#202020,#141414); }
+}

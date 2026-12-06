@@ -44,7 +44,7 @@ export const TasksPanel = ({ isOpen, onClose }: Props) => {
                 <button
                   onClick={() => toggleTask(t.id)}
                   className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
-                    t.done ? "bg-emerald-500/30 border-emerald-500/50 text-emerald-200" : "border-white/20 hover:border-white/40"
+                    t.done ? "bg-neutral-500/30 border-neutral-500/50 text-neutral-200" : "border-white/20 hover:border-white/40"
                   }`}
                 >
                   {t.done && <Check size={12} />}
@@ -52,7 +52,7 @@ export const TasksPanel = ({ isOpen, onClose }: Props) => {
                 <div className="flex-1 min-w-0">
                   <p className={`text-sm truncate ${t.done ? "line-through text-muted-foreground" : "text-foreground"}`}>{t.title}</p>
                   {t.dueAt && (
-                    <p className={`text-[11px] flex items-center gap-1 ${overdueRow ? "text-amber-300" : "text-muted-foreground/70"}`}>
+                    <p className={`text-[11px] flex items-center gap-1 ${overdueRow ? "text-neutral-300" : "text-muted-foreground/70"}`}>
                       <Calendar size={10} /> {new Date(t.dueAt).toLocaleString()}
                     </p>
                   )}

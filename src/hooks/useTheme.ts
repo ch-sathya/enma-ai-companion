@@ -14,8 +14,9 @@ interface ThemeState {
 
 const read = (): ThemeState => {
   try {
+    const storedTheme = localStorage.getItem(LS_THEME);
     return {
-      theme: (localStorage.getItem(LS_THEME) as ThemeId) || DEFAULT_THEME,
+      theme: storedTheme === "graphite" ? storedTheme : DEFAULT_THEME,
       glow: Number(localStorage.getItem(LS_GLOW) ?? "0.15"),
       blur: Number(localStorage.getItem(LS_BLUR) ?? "20"),
     };

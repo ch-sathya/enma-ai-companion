@@ -308,20 +308,20 @@ export const ChatInput = ({
                         : isSpeaking
                         ? "text-foreground bg-white/10"
                         : hasVoicePermission === false
-                        ? "text-rose-400/70 hover:text-rose-300 hover:bg-white/5"
+                        ? "text-destructive/70 hover:text-destructive hover:bg-white/5"
                         : hasVoicePermission === null
-                        ? "text-amber-400/70 hover:text-amber-300 hover:bg-white/5"
+                        ? "text-neutral-400/70 hover:text-neutral-300 hover:bg-white/5"
                         : "text-muted-foreground/60 hover:text-foreground hover:bg-white/5"
                     }`}
                   >
                     {isSpeaking ? <MicOff size={18} /> : <Mic size={18} />}
                     {/* Permission denied indicator dot */}
                     {hasVoicePermission === false && !isListening && !isSpeaking && (
-                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-rose-400" />
+                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-destructive" />
                     )}
                     {/* Permission not-yet-asked indicator dot */}
                     {hasVoicePermission === null && !isListening && !isSpeaking && (
-                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400" />
+                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-neutral-400" />
                     )}
                   </button>
                 </div>
