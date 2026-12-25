@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import enmaMark from "@/assets/enma-mark.png";
+const enmaMark = import.meta.env.BASE_URL + "enma-logo.svg";
 
 interface EnmaLogoProps {
   size?: "sm" | "md" | "lg" | "xl";

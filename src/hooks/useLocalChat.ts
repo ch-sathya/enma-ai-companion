@@ -720,7 +720,8 @@ export const useLocalChat = (
               cleaned,
               applied,
             } = processDirectives(
-              assistantContent
+              assistantContent,
+              description => !controller.signal.aborted && window.confirm(description)
             );
 
             if (

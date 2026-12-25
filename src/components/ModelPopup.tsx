@@ -94,7 +94,7 @@ export const ModelPopup = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed left-4 right-4 top-[8%] z-50 mx-auto max-w-sm"
+            role="dialog" aria-label="Model and prompt" className="studio-sheet fixed left-4 right-4 top-[8%] z-50 mx-auto max-w-sm"
           >
             <GlassCard
               variant="clean"
@@ -116,7 +116,7 @@ export const ModelPopup = ({
                   </div>
                 </div>
                 <button
-                  onClick={handleCancel}
+                  aria-label="Close model settings" onClick={handleCancel}
                   className="p-1.5 rounded-lg hover:bg-white/10 transition-all duration-200"
                 >
                   <X size={16} className="text-muted-foreground" />
@@ -172,7 +172,7 @@ export const ModelPopup = ({
                     className="bg-white/5 border-white/10 focus:border-white/20 rounded-xl font-mono text-xs"
                   />
                   {localCustomModel.trim() && (
-                    <p className="text-[11px] text-emerald-400/80">
+                    <p className="text-[11px] text-neutral-400/80">
                       Will use: <span className="font-mono">{localCustomModel.trim()}</span>
                     </p>
                   )}

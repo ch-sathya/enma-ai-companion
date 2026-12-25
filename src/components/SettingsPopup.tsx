@@ -101,12 +101,12 @@ export const SettingsPopup = ({
       return true;
     };
     if (!load()) {
-      window.speechSynthesis.onvoiceschanged = () => load();
+      window.speechSynthesis.addEventListener("voiceschanged", load);
       let tries = 0;
       const t = setInterval(() => { if (load() || ++tries > 15) { clearInterval(t); setVoicesLoading(false); } }, 250);
-      return () => { clearInterval(t); window.speechSynthesis.onvoiceschanged = null; };
+      return () => { clearInterval(t); window.speechSynthesis.removeEventListener("voiceschanged", load); };
     }
-    return () => { window.speechSynthesis.onvoiceschanged = null; };
+    return () => { window.speechSynthesis.removeEventListener("voiceschanged", load); };
   }, []);
 
   useEffect(() => {
@@ -174,14 +174,14 @@ export const SettingsPopup = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-md"
+            role="dialog" aria-modal="true" aria-label="Settings" className="studio-sheet fixed left-4 right-4 top-[5%] z-50 mx-auto max-w-md"
           >
             <GlassCard variant="clean" className="flex flex-col max-h-[calc(100dvh-3rem)] overflow-hidden border border-white/10 rounded-2xl shadow-2xl">
 
               {/* Header */}
               <div className="flex-shrink-0 flex items-center justify-between px-5 py-4 border-b border-white/5">
                 <h2 className="font-semibold text-foreground text-sm tracking-wide">Settings</h2>
-                <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all">
+                <button aria-label="Close Settings" onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-foreground transition-all">
                   <X size={16} />
                 </button>
               </div>
@@ -288,7 +288,7 @@ export const SettingsPopup = ({
                           <p className="text-sm font-medium text-foreground flex items-center gap-1.5">
                             <Mic size={12} className="text-muted-foreground" />Wake Word
                           </p>
-                          <p className="text-[11px] text-muted-foreground/70 mt-0.5">Say "Enma" to start talking</p>
+                          <p className="text-[11px] text-muted-foreground/70 mt-0.5">Tap the mic, then say “Enma” followed by your request.</p>
                         </div>
                         <Switch checked={wakeWordEnabled} onCheckedChange={setWakeWordEnabled} />
                       </div>
@@ -362,7 +362,7 @@ export const SettingsPopup = ({
                                                   </div>
                                                   <p className="text-[10px] text-muted-foreground/50 mt-0.5">
                                                     {getVoiceDescription(voice)}
-                                                    {voice.localService && <span className="ml-1.5 text-emerald-400/60">· Offline</span>}
+                                                    {voice.localService && <span className="ml-1.5 text-neutral-400/60">· Offline</span>}
                                                   </p>
                                                 </div>
                                                 <button onClick={e => { e.stopPropagation(); if (playing) { window.speechSynthesis.cancel(); setPreviewPlaying(null); } else { previewVoice(voice.name); } }}

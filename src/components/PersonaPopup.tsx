@@ -35,14 +35,14 @@ export const PersonaPopup = ({ isOpen, onClose, selectedPersonaId, onSelectPerso
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-4 top-[10%] bottom-auto z-50 mx-auto max-w-md"
+            role="dialog" aria-label="Persona" className="studio-sheet fixed inset-4 top-[10%] bottom-auto z-50 mx-auto max-w-md"
           >
             <GlassCard variant="strong" chromium className="p-4 border border-white/10 rounded-2xl">
               {/* Header */}
               <div className="flex items-center justify-between mb-4 flex-shrink-0">
                 <h3 className="font-medium text-foreground">Select Persona</h3>
                 <button
-                  onClick={onClose}
+                  aria-label="Close persona" onClick={onClose}
                   className="p-1.5 rounded-lg hover:bg-white/10 transition-colors"
                 >
                   <X size={16} />

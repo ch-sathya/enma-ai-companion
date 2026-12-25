@@ -41,7 +41,7 @@ export const DailyBriefing = ({ greeting, onOpenTasks, onSuggest }: Props) => {
       {(overdue.length > 0 || today.length > 0) ? (
         <button onClick={onOpenTasks} className="w-full mt-3 space-y-1.5 text-left group">
           {overdue.length > 0 && (
-            <div className="flex items-center gap-2 text-xs text-amber-300">
+            <div className="flex items-center gap-2 text-xs text-neutral-300">
               <AlertTriangle size={12} />
               <span>{overdue.length} overdue task{overdue.length > 1 ? "s" : ""}</span>
             </div>

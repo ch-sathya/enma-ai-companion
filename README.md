@@ -1,14 +1,3 @@
-Feel free to tweak the changes
-1. Enma is still incomplete the ai models present in the app are partially working and some are not. 
-2. The load animation and the sidebar need to be tweaked.
-3. The voice assistant and also the voice feedback is not working.
-4. Need to fix all these things and also to add a katana as a logo of the app.
-
-
-
-
-
-
 # Enma - AI Assistant Platform
 
 Enma is a privacy-focused local-first AI assistant interface with a glassy black-and-white experience. It supports local Ollama models, conversation history, custom prompts, and a lightweight assistant workflow designed to feel responsive.
@@ -28,26 +17,17 @@ Enma is a privacy-focused local-first AI assistant interface with a glassy black
 
 ## Running Locally
 
-### Prerequisites
-- Node.js 18+ ([install with nvm](https://github.com/nvm-sh/nvm))
-- npm, bun, or yarn
-
-### Quick Start
+Use Node.js 22 and npm. The command-center implementation is on the feature branch.
 
 ```bash
-# 1. Clone the repository
-git clone <YOUR_GIT_URL>
-cd <YOUR_PROJECT_NAME>
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the dev server
-npm run dev
-
-# 4. Open the app in your browser
-open http://localhost:8080
+git clone --branch feature/command-center https://github.com/ch-sathya/enma-ai-companion.git
+cd enma-ai-companion
+npm ci --legacy-peer-deps --ignore-scripts
+npm run dev -- --port 5173 --strictPort
 ```
+
+Open http://localhost:5173. Try adding a dashboard task or importing a Markdown file in Document library. Model-generated replies require a configured provider in chat settings. Account tasks require a Supabase project with the workspace migration and an email/password user. See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the web environment variables, Docker deployment and native mobile setup.
+
 
 ### Environment Setup
 
@@ -89,34 +69,7 @@ If you need a proxy for CORS or custom routing, point `VITE_OLLAMA_URL` to your 
 
 ## Building Desktop App
 
-Enma can be built as a standalone desktop application using Electron or Tauri.
-
-# Enma — AI Assistant Platform
-
-Enma is a local-first, privacy-focused AI assistant UI. It works with local Ollama instances or OpenAI-compatible providers and provides conversation history, streaming replies, and optional voice input/output.
-
-This repository contains the web UI (built with Vite + React), an Electron wrapper for desktop builds, a minimal Ollama proxy in `server/`, and provider adapters in `src/lib/providers`.
-
-Quick links
-- Source: main web app in `src/`
-- Electron entry: `electron/main.js`
-- Local Ollama proxy: `server/ollama-proxy.js`
-
-Getting started (dev)
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Start the dev server:
-
-```bash
-npm run dev
-# Open http://localhost:8081/ (Vite may select another port if 8080 is in use)
-```
-
-3. (Optional) Run Electron in dev (starts Vite + Electron):
+After installing dependencies as described above, launch the Electron development shell with the following command.
 
 ```bash
 npm run electron:dev

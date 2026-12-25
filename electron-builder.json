@@ -22,7 +22,7 @@
     {
       "from": "public",
       "to": "public",
-      "filter": ["enma-katana-logo.png", "enma-logo.png"]
+      "filter": ["enma-logo.png"]
     }
   ],
   "asar": true,
@@ -31,7 +31,7 @@
       { "target": "nsis", "arch": ["x64"] },
       { "target": "portable", "arch": ["x64"] }
     ],
-    "icon": "public/enma-katana-logo.png",
+    "icon": "public/enma-logo.png",
     "publisherName": "Enma AI",
     "requestedExecutionLevel": "asInvoker"
   },
@@ -41,12 +41,12 @@
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
     "shortcutName": "Enma AI",
-    "installerIcon": "public/enma-katana-logo.png",
-    "uninstallerIcon": "public/enma-katana-logo.png"
+    "installerIcon": "public/enma-logo.png",
+    "uninstallerIcon": "public/enma-logo.png"
   },
   "mac": {
     "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
-    "icon": "public/enma-katana-logo.png",
+    "icon": "public/enma-logo.png",
     "category": "public.app-category.productivity",
     "hardenedRuntime": true,
     "entitlements": "electron/entitlements.mac.plist",

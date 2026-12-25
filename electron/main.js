@@ -88,8 +88,8 @@ function waitForDevServer(url, maxTries = 30, intervalMs = 500) {
 // ─── Main window ──────────────────────────────────────────────────────────────
 async function createWindow() {
   const iconPath = isDev
-    ? path.join(__dirname, "..", "public", "enma-katana-logo.png")
-    : path.join(process.resourcesPath, "public", "enma-katana-logo.png");
+    ? path.join(__dirname, "..", "public", "enma-logo.png")
+    : path.join(process.resourcesPath, "public", "enma-logo.png");
 
   const icon =
     fs.existsSync(iconPath) ? nativeImage.createFromPath(iconPath) : undefined;
@@ -141,8 +141,8 @@ async function createWindow() {
 // ─── System tray ──────────────────────────────────────────────────────────────
 function createTray() {
   const iconPath = isDev
-    ? path.join(__dirname, "..", "public", "enma-katana-logo.png")
-    : path.join(process.resourcesPath, "public", "enma-katana-logo.png");
+    ? path.join(__dirname, "..", "public", "enma-logo.png")
+    : path.join(process.resourcesPath, "public", "enma-logo.png");
 
   const trayIcon = fs.existsSync(iconPath)
     ? nativeImage.createFromPath(iconPath).resize({ width: 16, height: 16 })

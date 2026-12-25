@@ -7,6 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // In a browser dev server this is transparent — all routes still work the same way.
 import { HashRouter, Routes, Route } from "react-router-dom";
 import Landing from "./pages/Landing";
+import Library from "./pages/Library";
+import AccountTasks from "./pages/AccountTasks";
 import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 import { useReminderPoller } from "./hooks/useReminderPoller";
@@ -28,6 +30,8 @@ const App = () => {
         <HashRouter>
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/account-tasks" element={<AccountTasks />} />
+            <Route path="/library" element={<Library />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
