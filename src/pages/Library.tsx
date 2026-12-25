@@ -27,14 +27,14 @@ export default function Library() {
   return <main className="atelier-home"><div className="atelier-layout">
     <WorkspaceNav />
     <div className="edition-columns">
-      <header className="edition-heading"><h1>Document <em>library.</em></h1><p>Search passages in text and Markdown files saved on this device.</p></header>
+      <header className="edition-heading"><h1>Document <em>library.</em></h1><p>Search passages in text, Markdown and JSON Lines files saved on this device.</p></header>
       <div className="edition-work space-y-5">
       <label className="block">Import a document (up to 1 MiB)
-        <input className="mt-2 block w-full" type="file" accept=".txt,.md,.markdown" disabled={busy} onChange={event => {
+        <input className="mt-2 block w-full" type="file" accept=".txt,.md,.markdown,.jsonl,.ndjson" disabled={busy} onChange={event => {
           const file = event.target.files?.[0];
           event.target.value = "";
           if (file) void change(async () => {
-            if (!/\.(txt|md|markdown)$/i.test(file.name) || file.size > 1048576) throw new Error("Choose a text or Markdown file up to 1 MiB.");
+            if (!/\.(txt|md|markdown|jsonl|ndjson)$/i.test(file.name) || file.size > 1048576) throw new Error("Choose a text, Markdown or JSON Lines file up to 1 MiB.");
             await saveDocument(indexText(file.name, await file.text()));
           });
         }} />

@@ -5,13 +5,36 @@ export interface LibraryDocument {
 }
 
 export function indexText(name: string, text: string): LibraryDocument {
-  const paragraphs = text.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/);
-  const passages = paragraphs.flatMap(p => p.trim().match(/[\s\S]{1,800}/gu) ?? []);
+  const normalized = text.replace(/\r\n?/g, "\n").trim();
+  const jsonLines = /\.(jsonl|ndjson)$/i.test(name);
+  const paragraphs = normalized.split(jsonLines ? /\n/ : /\n\s*\n/);
+  const passages: string[] = [];
+  for (const paragraph of paragraphs) {
+    const value = paragraph.trim();
+    if (!value) continue;
+    if (jsonLines) {
+      try { JSON.parse(value); }
+      catch { throw new Error("Each non-empty line must be valid JSON."); }
+    }
+    // Prefer a word boundary without splitting Unicode code points.
+    const chars = Array.from(value);
+    for (let start = 0; start < chars.length;) {
+      let end = Math.min(start + 800, chars.length);
+      if (end < chars.length) {
+        let boundary = end;
+        while (boundary > start + 400 && !/\s/u.test(chars[boundary])) boundary--;
+        if (boundary > start + 400) end = boundary;
+      }
+      const passage = chars.slice(start, end).join("").trim();
+      if (passage) passages.push(passage);
+      start = end;
+    }
+  }
   if (!passages.length) throw new Error("The document contains no text.");
   return { id: crypto.randomUUID(), name, passages };
 }
 
-const terms = (text: string) => new Set(text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
+const terms = (text: string) => new Set(text.normalize("NFC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []);
 
 export function retrieve(documents: LibraryDocument[], query: string) {
   const keywords = terms(query);
